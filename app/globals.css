@@ -1,0 +1,103 @@
+@import url("../styles/tokens/fonts.css");
+@import url("../styles/tokens/colors.css");
+@import url("../styles/tokens/typography.css");
+@import url("../styles/tokens/spacing.css");
+@import url("../styles/tokens/radii.css");
+@import url("../styles/tokens/elevation.css");
+@import url("../styles/tokens/motion.css");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base do design system (tokens/base.css) */
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--surface-page);
+    color: var(--text-body);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: var(--leading-relaxed);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: var(--weight-regular);
+    color: var(--text-heading);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tight);
+    margin: 0;
+  }
+  p { margin: 0; }
+  a {
+    color: var(--text-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+  a:hover { color: var(--text-link-hover); }
+  ::selection { background: var(--lime-500); color: var(--navy-900); }
+  :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+  .on-inverse :focus-visible { outline-color: var(--lime-500); }
+}
+
+@layer components {
+  .eyebrow {
+    font-family: var(--font-eyebrow);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-widest);
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  /* Barra fixa: branco sólido, sem transparência nem blur */
+  .header-bar {
+    background: var(--white);
+    box-shadow: var(--shadow-inset-hair);
+  }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .safe-fab {
+    right: max(var(--space-5), env(safe-area-inset-right));
+    bottom: max(var(--space-5), env(safe-area-inset-bottom));
+  }
+  /* deixa espaço à direita para o botão flutuante de WhatsApp */
+  .safe-banner {
+    left: max(var(--space-4), env(safe-area-inset-left));
+    right: calc(max(var(--space-5), env(safe-area-inset-right)) + var(--space-9) + var(--space-3));
+    bottom: max(var(--space-4), env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Logo: os arquivos do design system são quadrados (1080x1080) com bastante margem.
+ * O recorte centraliza o lockup ROOTS / MARKETING DIGITAL sem alterar o arquivo.
+ */
+@layer components {
+  .logo-crop { position: relative; width: 176px; height: 64px; overflow: hidden; flex: none; }
+  .logo-crop > img {
+    position: absolute; max-width: none;
+    width: 216px; height: 216px; left: -20px; top: -78px;
+  }
+}
+
+/* Títulos e links sobre fundo navy */
+@layer components {
+  .on-inverse h1, .on-inverse h2, .on-inverse h3, .on-inverse h4 { color: var(--text-on-inverse); }
+  .on-inverse .eyebrow { color: var(--navy-200); }
+  .on-inverse a:not([class*="bg-"]) { color: var(--text-on-inverse); }
+  .on-inverse a:not([class*="bg-"]):hover { color: var(--lime-500); }
+}

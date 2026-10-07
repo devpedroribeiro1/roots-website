@@ -1,0 +1,9 @@
+/*
+ * Famílias carregadas por next/font (app/layout.tsx), que expõe
+ * --font-baskerville e --font-montserrat. Substitui o @import do Google
+ * Fonts do design system: mesmas famílias, sem CSS bloqueante.
+ */
+:root{
+--font-serif-display:var(--font-baskerville),Georgia,"Times New Roman",serif;
+--font-sans:var(--font-montserrat),"Helvetica Neue",Arial,sans-serif;
+}
