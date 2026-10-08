@@ -1,4 +1,4 @@
-import type { EtapaMetodo, Pilares } from '@/lib/types'
+import type { EtapaRoots, Pilares } from '@/lib/types'
 
 export const home = {
   hero: {
@@ -39,29 +39,36 @@ export const home = {
   },
 }
 
-export const metodoRoots: { letra: string; palavra: string }[] = [
-  { letra: 'R', palavra: 'Raiz' },
-  { letra: 'O', palavra: 'Origem' },
-  { letra: 'O', palavra: 'Ordem' },
-  { letra: 'T', palavra: 'Território' },
-  { letra: 'S', palavra: 'Sustentação' },
-]
-
-export const metodo: EtapaMetodo[] = [
+export const metodoRoots: EtapaRoots[] = [
   {
-    nome: 'Inventio',
-    resumo: 'O que dizer, para quem e com qual argumento.',
-    completo: 'Pesquisa do negócio, do público e do argumento central.',
+    letra: 'R',
+    palavra: 'Raiz',
+    explicacao:
+      'Antes de qualquer campanha, entendemos o negócio por dentro: o que ele vende, para quem e por que alguém compraria. A raiz é o argumento central que sustenta tudo o que vem depois.',
   },
   {
-    nome: 'Dispositio',
-    resumo: 'Em que ordem e em qual canal.',
-    completo: 'Organização da mensagem por canal e por etapa da jornada do cliente.',
+    letra: 'O',
+    palavra: 'Origem',
+    explicacao:
+      'De onde vêm os clientes hoje — e de onde deveriam vir. Mapeamos concorrência, canais e histórico para não repetir o que já não funciona.',
   },
   {
-    nome: 'Elocutio',
-    resumo: 'Criativo, texto e campanha no ar.',
-    completo: 'Produção e execução: criativos, textos e campanhas.',
+    letra: 'O',
+    palavra: 'Ordem',
+    explicacao:
+      'Em que sequência e em qual canal a mensagem chega até alguém decidir. Organizamos a jornada: o que aparece primeiro, o que vem depois, e onde cada etapa acontece.',
+  },
+  {
+    letra: 'T',
+    palavra: 'Território',
+    explicacao:
+      'Onde a marca aparece e qual espaço ela ocupa — Google, redes, WhatsApp. Definimos o território de atuação antes de produzir qualquer peça.',
+  },
+  {
+    letra: 'S',
+    palavra: 'Sustentação',
+    explicacao:
+      'Colocar a estratégia no ar é só o começo. Acompanhamos os números, ajustamos o que não performa e sustentamos o resultado mês a mês.',
   },
 ]
 
@@ -71,7 +78,7 @@ export const sobre = {
     'Agência de marketing digital com atuação em todo o Brasil. Marketing digital com princípios, propósito e resultados.',
   metodo: {
     titulo: 'Método ROOTS',
-    intro: 'Retórica clássica aplicada à venda.',
+    intro: 'Cinco etapas, uma por letra. Clique em cada uma para entender o que fazemos nela.',
   },
   comoTrabalhamos: {
     titulo: 'Como trabalhamos',

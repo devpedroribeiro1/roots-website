@@ -94,6 +94,23 @@
   }
 }
 
+/* Painel do Método ROOTS: entrada suave ao trocar de etapa */
+@layer components {
+  @keyframes roots-panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .roots-panel-enter {
+    animation: roots-panel-in var(--duration-base) var(--ease-standard);
+  }
+}
+
 /* Títulos e links sobre fundo navy */
 @layer components {
   .on-inverse h1, .on-inverse h2, .on-inverse h3, .on-inverse h4 { color: var(--text-on-inverse); }

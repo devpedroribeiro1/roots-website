@@ -6,10 +6,10 @@
 import { clientes } from '@/content/clientes'
 import { faq } from '@/content/faq'
 import { politicaPrivacidade, termosUso } from '@/content/legal'
-import { blogPagina, home, metodo, metodoRoots, paginasMeta, sobre } from '@/content/paginas'
+import { blogPagina, home, metodoRoots, paginasMeta, sobre } from '@/content/paginas'
 import { posts } from '@/content/posts'
 import { servicos, servicosIcones, servicosTitulo } from '@/content/servicos'
-import type { Cliente, EtapaMetodo, FAQ, PaginaLegal, Post, Servico } from './types'
+import type { Cliente, EtapaRoots, FAQ, PaginaLegal, Post, Servico } from './types'
 
 export const POSTS_PER_PAGE = 9
 
@@ -33,10 +33,7 @@ export function getServicosTitulo() {
 export function getFaq(): FAQ[] {
   return faq
 }
-export function getMetodo(): EtapaMetodo[] {
-  return metodo
-}
-export function getMetodoRoots() {
+export function getMetodoRoots(): EtapaRoots[] {
   return metodoRoots
 }
 export function getHome() {

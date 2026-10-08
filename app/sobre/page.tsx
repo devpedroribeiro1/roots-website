@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
+import { RootsMethodExplainer } from '@/components/method/RootsMethodExplainer'
 import { ClosingCta } from '@/components/ui/ClosingCta'
 import { Section } from '@/components/ui/Section'
-import { getMetodo, getPaginaMeta, getSobre } from '@/lib/content'
+import { getMetodoRoots, getPaginaMeta, getSobre } from '@/lib/content'
 import { buildMetadata } from '@/lib/seo'
 
 export function generateMetadata(): Metadata {
@@ -26,19 +27,9 @@ export default function SobrePage() {
           {sobre.metodo.titulo}
         </h2>
         <p className="mt-4 max-w-narrow text-lg">{sobre.metodo.intro}</p>
-        <ol className="m-0 mt-8 flex flex-row list-none items-start gap-3 p-0 sm:gap-5">
-          {getMetodo().map((etapa) => (
-            <li
-              key={etapa.nome}
-              className="flex aspect-square min-w-0 max-w-[240px] flex-1 basis-0 flex-col items-center justify-center overflow-hidden rounded-card border border-border-subtle bg-surface-card p-3 text-center sm:p-6"
-            >
-              <h3 className="font-display leading-tight text-navy-900 text-[clamp(1rem,4.5vw,1.75rem)]">
-                {etapa.nome}
-              </h3>
-              <p className="mt-2 text-[clamp(0.625rem,2vw,0.9375rem)] text-muted">{etapa.completo}</p>
-            </li>
-          ))}
-        </ol>
+        <div className="mt-8">
+          <RootsMethodExplainer etapas={getMetodoRoots()} />
+        </div>
       </Section>
 
       <Section divider labelledBy="como-trabalhamos-h2">
