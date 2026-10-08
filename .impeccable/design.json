@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-07T00:00:00.000Z",
+  "title": "Design System: Roots Marketing Digital",
+  "extensions": {
+    "colorMeta": {
+      "lime-500": { "role": "primary", "displayName": "Lime Aceso", "canonical": "#D8FC9C", "tonalRamp": ["#AEE055", "#C6F27C", "#D8FC9C", "#E6FDC2", "#F3FEE4"] },
+      "navy-900": { "role": "neutral", "displayName": "Navy Tinta", "canonical": "#121830", "tonalRamp": ["#0A0D1A", "#121830", "#1B2244", "#28315C", "#3A4478", "#6B74A0", "#B3B9CF"] },
+      "paper": { "role": "neutral", "displayName": "Papel", "canonical": "#FAFAF7", "tonalRamp": ["#E3E3DE", "#F1F1EE", "#FAFAF7", "#FFFFFF"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Título de abertura (hero), uma vez por página." },
+      "heading": { "displayName": "Heading", "purpose": "Títulos de seção (h2/h3)." },
+      "body": { "displayName": "Body", "purpose": "Parágrafo corrido." },
+      "ui": { "displayName": "UI", "purpose": "Botões, navegação, labels funcionais." }
+    },
+    "shadows": [
+      { "name": "xs", "value": "0 1px 2px rgba(18,24,48,.06)", "purpose": "Hairline quase imperceptível." },
+      { "name": "sm", "value": "0 2px 6px rgba(18,24,48,.08)", "purpose": "Elevação sutil de card em hover." },
+      { "name": "md", "value": "0 8px 24px rgba(18,24,48,.10)", "purpose": "Elevação de card em foco/destaque." },
+      { "name": "lg", "value": "0 20px 48px rgba(18,24,48,.14)", "purpose": "Elemento flutuante (botão WhatsApp fixo)." },
+      { "name": "inset-hair", "value": "inset 0 -1px 0 rgba(18,24,48,.08)", "purpose": "Linha divisória do header fixo." },
+      { "name": "accent", "value": "0 10px 30px rgba(174,224,85,.35)", "purpose": "Glow de lime no CTA primário em destaque." }
+    ],
+    "motion": [
+      { "name": "ease-standard", "value": "cubic-bezier(.2,.6,.2,1)", "purpose": "Easing padrão de transição de estado." },
+      { "name": "duration-fast", "value": "140ms", "purpose": "Hover de botão, mudança de cor." },
+      { "name": "duration-base", "value": "220ms", "purpose": "Entrada de painel, swap de conteúdo." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "CTA principal (ex.: Falar com a Roots). Pill, lime sólido, texto navy.",
+      "html": "<button class=\"ds-btn-primary\">Falar com a Roots</button>",
+      "css": ".ds-btn-primary { background: #D8FC9C; color: #121830; border: 1px solid #D8FC9C; border-radius: 999px; padding: 0 20px; height: 44px; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; transition: background 140ms cubic-bezier(.2,.6,.2,1), border-color 140ms cubic-bezier(.2,.6,.2,1); } .ds-btn-primary:hover { background: #C6F27C; border-color: #C6F27C; } .ds-btn-primary:focus-visible { outline: 2px solid #3A4478; outline-offset: 2px; }"
+    },
+    {
+      "name": "Inverse Button",
+      "kind": "button",
+      "refersTo": "button-inverse",
+      "description": "Ação secundária sobre papel, quando o primary já foi usado por perto.",
+      "html": "<button class=\"ds-btn-inverse\">Ver resultados</button>",
+      "css": ".ds-btn-inverse { background: #121830; color: #FFFFFF; border: 1px solid #121830; border-radius: 999px; padding: 0 20px; height: 44px; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; transition: background 140ms cubic-bezier(.2,.6,.2,1); } .ds-btn-inverse:hover { background: #28315C; border-color: #28315C; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Ação terciária: fundo transparente, borda navy.",
+      "html": "<button class=\"ds-btn-outline\">Conheça a Roots</button>",
+      "css": ".ds-btn-outline { background: transparent; color: #121830; border: 1px solid #121830; border-radius: 999px; padding: 0 20px; height: 44px; font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-weight: 600; font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; transition: background 140ms cubic-bezier(.2,.6,.2,1), color 140ms cubic-bezier(.2,.6,.2,1); } .ds-btn-outline:hover { background: #121830; color: #FFFFFF; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Container padrão: plano em repouso, borda sutil, canto 12px.",
+      "html": "<div class=\"ds-card\"><p class=\"ds-card-body\">Conteúdo do card.</p></div>",
+      "css": ".ds-card { background: #FFFFFF; border: 1px solid #E3E3DE; border-radius: 12px; padding: 24px; } .ds-card-body { font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif; font-size: 16px; line-height: 1.7; color: #1B2244; margin: 0; }"
+    },
+    {
+      "name": "Método ROOTS — Tab Card",
+      "kind": "custom",
+      "refersTo": "method-tab",
+      "description": "Card assinatura: uma letra por etapa, estado ativo inverte para navy sólido com indicador lime fino embaixo. Único card lime permitido é essa barra de 3px, nunca o card inteiro.",
+      "html": "<button class=\"ds-tab ds-tab--active\" role=\"tab\" aria-selected=\"true\"><span class=\"ds-tab-letter\">R</span><span class=\"ds-tab-word\">Raiz</span></button>",
+      "css": ".ds-tab { position: relative; aspect-ratio: 1 / 1; max-width: 144px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-radius: 12px; border: 1px solid #E3E3DE; background: #FFFFFF; cursor: pointer; transition: background 220ms cubic-bezier(.2,.6,.2,1), border-color 220ms cubic-bezier(.2,.6,.2,1); } .ds-tab-letter { font-family: 'Georgia', serif; font-size: clamp(1.5rem, 9vw, 3.75rem); color: #121830; line-height: 1; } .ds-tab-word { margin-top: 4px; font-family: 'Montserrat', sans-serif; font-size: clamp(0.5rem, 2vw, 0.875rem); color: #6B74A0; } .ds-tab--active { background: #121830; border-color: #121830; } .ds-tab--active .ds-tab-letter { color: #D8FC9C; } .ds-tab--active .ds-tab-word { color: #B3B9CF; } .ds-tab--active::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: #D8FC9C; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "O Painel de Controle Editorial",
+    "overview": "O site se comporta como o painel de controle de uma redação séria: navy como tinta de autoridade cobrindo campos inteiros (não só texto), papel/branco como a superfície de leitura, e lime reservado para o que está \"ligado\" — um botão de ação, um estado ativo, um indicador. Nada de gradiente, vidro ou sombra decorativa; a confiança vem da clareza da hierarquia e da disciplina da cor, não de efeito visual.\n\nA linguagem geral é séria, direta e sem glória: zero jargão de agência de growth, zero promessa inflada visualmente. Anti-referência explícita: qualquer coisa que pareça \"landing page de growth hacker\" — gradiente roxo-rosa, blur de vidro, emoji como ícone.",
+    "keyCharacteristics": [
+      "Navy cobre regiões inteiras, não é só cor de texto.",
+      "Lime aparece em menos de 10% de qualquer tela.",
+      "Superfícies são planas em repouso; sombra só responde a estado.",
+      "Serifa para ideias e títulos; sans para prova e leitura corrida."
+    ],
+    "rules": [
+      { "name": "The Rare Lime Rule", "body": "Lime nunca preenche uma seção inteira nem um card completo; ele marca um ponto — uma borda fina, uma letra, um botão — nunca um fundo extenso.", "section": "colors" },
+      { "name": "The Ink-Field Rule", "body": "Navy nunca é só cor de texto — ele também é a cor de fundo de seções de autoridade (hero, fechamento, rodapé).", "section": "colors" },
+      { "name": "The No-Kicker Rule", "body": "Nenhum rótulo pequeno e tracked (eyebrow/kicker) acima de um heading para nomear a seção. O heading carrega o próprio peso.", "section": "typography" },
+      { "name": "The Flat-By-Default Rule", "body": "Superfícies descansam planas. Sombra aparece só como resposta a um estado.", "section": "elevation" },
+      { "name": "The One Active Rule", "body": "Só um card é navy-sólido por vez no seletor de etapas; os outros ficam em contorno neutro.", "section": "components" }
+    ],
+    "dos": [
+      "Do usar lime como ponto, nunca como campo.",
+      "Do manter navy como fundo de seções de autoridade.",
+      "Do deixar o heading nomear a seção sozinho.",
+      "Do manter sombra como resposta a estado, não decoração de repouso."
+    ],
+    "donts": [
+      "Don't usar gradiente em texto ou fundo.",
+      "Don't usar glass/blur como decoração.",
+      "Don't usar eyebrow/kicker tracked acima de heading.",
+      "Don't usar números de seção (01/02/03) decorativos.",
+      "Don't preencher um card inteiro de lime."
+    ]
+  }
+}

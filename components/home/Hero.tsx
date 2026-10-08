@@ -6,7 +6,7 @@ import { getHome } from '@/lib/content'
 export function Hero() {
   const { hero } = getHome()
   return (
-    <Section tone="navy" labelledBy="hero-titulo">
+    <Section tone="navy" tight labelledBy="hero-titulo">
       <div className="max-w-narrow">
         <h1 id="hero-titulo" className="text-4xl leading-tight md:text-5xl">
           {hero.titulo}
