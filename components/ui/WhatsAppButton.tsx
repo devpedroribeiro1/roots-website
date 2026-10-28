@@ -20,7 +20,7 @@ type Props = {
 export function WhatsAppButton({ origem, variant, size, children, className, ariaLabel }: Props) {
   return (
     <a
-      href={buildWhatsAppUrl(origem)}
+      href={buildWhatsAppUrl()}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={ariaLabel}
