@@ -17,7 +17,7 @@ export function ClientCard({ cliente }: { cliente: Cliente }) {
       </header>
 
       <div>
-        <p className="eyebrow mb-1">O que a Roots executa</p>
+        <p className="eyebrow mb-1">O que a Roots faz</p>
         <p>{execucao}</p>
       </div>
 

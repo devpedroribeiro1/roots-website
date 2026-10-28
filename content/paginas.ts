@@ -128,7 +128,7 @@ export const paginasMeta = {
   servicos: {
     titulo: 'Serviços',
     descricao:
-      'Tráfego pago, conteúdo e copy, social media, presença no Google e sites. O que a Roots executa.',
+      'Tráfego pago, conteúdo e copy, social media, presença no Google e sites. O que a Roots faz.',
   },
   sobre: {
     titulo: 'Sobre a Roots',

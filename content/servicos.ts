@@ -1,6 +1,6 @@
 import type { Servico } from '@/lib/types'
 
-export const servicosTitulo = 'O que a Roots executa.'
+export const servicosTitulo = 'O que a Roots faz.'
 
 export const servicos: Servico[] = [
   {
