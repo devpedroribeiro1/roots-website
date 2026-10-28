@@ -47,45 +47,18 @@ export function buildMetadata({
 const definido = (v: string | null | undefined): v is string => !isPending(v)
 
 export function professionalServiceJsonLd(): Record<string, unknown> {
-  const { endereco: e, geo } = config
-  const enderecoCompleto = [e.logradouro, e.cidade, e.estado, e.cep].every(definido)
-  const sameAs = [config.instagramUrl, config.googleMeuNegocioUrl].filter(definido)
-
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
     '@id': `${siteUrl}/#organization`,
     name: config.nomeFantasia,
-    ...(definido(config.razaoSocial) ? { legalName: config.razaoSocial } : {}),
     url: siteUrl,
     logo: `${siteUrl}/brand/webp/logo-navy-on-white.webp`,
     image: `${siteUrl}${OG_FALLBACK}`,
-    telephone: definido(config.telefone) ? config.telefone : `+${config.whatsapp.numero}`,
-    ...(definido(config.email) ? { email: config.email } : {}),
+    telephone: `+${config.whatsapp.numero}`,
+    email: config.email,
     areaServed: { '@type': 'Country', name: 'Brasil' },
-    ...(enderecoCompleto
-      ? {
-          address: {
-            '@type': 'PostalAddress',
-            streetAddress: e.logradouro,
-            addressLocality: e.cidade,
-            addressRegion: e.estado,
-            postalCode: e.cep,
-            addressCountry: e.pais,
-          },
-        }
-      : {}),
-    ...(definido(geo.latitude) && definido(geo.longitude)
-      ? {
-          geo: {
-            '@type': 'GeoCoordinates',
-            latitude: geo.latitude,
-            longitude: geo.longitude,
-          },
-        }
-      : {}),
-    ...(config.horarioSchema ? { openingHours: config.horarioSchema } : {}),
-    ...(sameAs.length ? { sameAs } : {}),
+    sameAs: [config.instagramUrl],
   }
 }
 

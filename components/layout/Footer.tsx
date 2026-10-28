@@ -1,17 +1,9 @@
 import Link from 'next/link'
-import { config, isPending } from '@/lib/config'
+import { config } from '@/lib/config'
 import { navLinks } from '@/lib/nav'
 import { Icon, type IconName } from '@/components/ui/Icon'
 import { Logo } from '@/components/ui/Logo'
-
-function ExternalOrText({ href, children }: { href: string; children: string }) {
-  if (isPending(href)) return <span>{children}</span>
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer">
-      {children}
-    </a>
-  )
-}
+import { WhatsAppButton } from '@/components/ui/WhatsAppButton'
 
 function InfoRow({ icon, children }: { icon: IconName; children: React.ReactNode }) {
   return (
@@ -35,19 +27,13 @@ export function Footer() {
         <div>
           <h2 className="eyebrow mb-4 font-ui">Contato</h2>
           <ul className="m-0 flex list-none flex-col gap-3 p-0 text-sm">
-            <InfoRow icon="phone">
-              {isPending(config.telefone) ? (
-                config.telefone
-              ) : (
-                <a href={`tel:${config.telefone.replace(/[^\d+]/g, '')}`}>{config.telefone}</a>
-              )}
+            <InfoRow icon="message-circle">
+              <WhatsAppButton origem="rodape" className="underline">
+                {config.whatsapp.numeroExibicao}
+              </WhatsAppButton>
             </InfoRow>
             <InfoRow icon="mail">
-              {isPending(config.email) ? (
-                config.email
-              ) : (
-                <a href={`mailto:${config.email}`}>{config.email}</a>
-              )}
+              <a href={`mailto:${config.email}`}>{config.email}</a>
             </InfoRow>
           </ul>
         </div>
@@ -61,10 +47,9 @@ export function Footer() {
               </li>
             ))}
             <li>
-              <ExternalOrText href={config.instagramUrl}>Instagram</ExternalOrText>
-            </li>
-            <li>
-              <ExternalOrText href={config.googleMeuNegocioUrl}>Google Meu Negócio</ExternalOrText>
+              <a href={config.instagramUrl} target="_blank" rel="noopener noreferrer">
+                Instagram
+              </a>
             </li>
           </ul>
         </div>
