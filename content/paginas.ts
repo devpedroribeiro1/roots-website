@@ -20,7 +20,7 @@ export const home = {
     link: 'Conheça a Roots',
   },
   servicos: { titulo: 'O que a Roots faz.', link: 'Ver todos os serviços' },
-  clientes: { titulo: 'Para quem a Roots trabalha.' },
+  clientes: { titulo: 'O que os clientes dizem.' },
   comoFunciona: {
     titulo: 'Como funciona',
     passos: [
