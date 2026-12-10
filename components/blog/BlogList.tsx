@@ -3,9 +3,9 @@ import { getBlogTextos, getPostsPage } from '@/lib/content'
 import { Pagination } from './Pagination'
 import { PostCard } from './PostCard'
 
-export function BlogList({ page }: { page: number }) {
+export async function BlogList({ page }: { page: number }) {
   const textos = getBlogTextos()
-  const { items, totalPages } = getPostsPage(page)
+  const { items, totalPages } = await getPostsPage(page)
   return (
     <Section labelledBy="blog-h1">
       <h1 id="blog-h1" className="text-4xl md:text-5xl">

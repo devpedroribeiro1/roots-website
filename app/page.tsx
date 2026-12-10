@@ -17,9 +17,9 @@ export function generateMetadata(): Metadata {
   return buildMetadata({ title: meta.titulo, description: meta.descricao, path: '/', absoluteTitle: true })
 }
 
-export default function HomePage() {
+export default async function HomePage() {
   const { fechamento } = getHome()
-  const faqLd = faqJsonLd(getFaq())
+  const faqLd = faqJsonLd(await getFaq())
   return (
     <>
       <Hero />

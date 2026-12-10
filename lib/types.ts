@@ -1,10 +1,12 @@
+import type { PortableTextBlock } from 'next-sanity'
+
 export type Cliente = {
   slug: string
   nome: string
   logo: string // caminho para SVG
-  segmento: string
-  cidade: string
-  execucao: string // o que a Roots faz para ele
+  segmento?: string
+  cidade?: string
+  execucao?: string // o que a Roots faz para ele
   resultado?: string
   periodo?: string
   depoimento?: { texto: string; autor: string; cargo: string }
@@ -16,10 +18,10 @@ export type Post = {
   slug: string
   titulo: string
   resumo: string
-  capa: string
+  capa: string // URL da imagem
   data: string // ISO
   autor: string
-  conteudo: string // MDX
+  conteudo: PortableTextBlock[]
 }
 
 export type Servico = { nome: string; resumo: string; inclui: string[] }

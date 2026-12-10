@@ -1,0 +1,17 @@
+import { defineQuery } from 'next-sanity'
+
+export const CLIENTES_QUERY = defineQuery(`*[_type == "cliente"] | order(destaque desc, ordem asc){
+  "slug": slug.current, nome, logo, segmento, cidade, execucao, resultado, periodo, depoimento, destaque, ordem
+}`)
+
+export const FAQ_QUERY = defineQuery(`*[_type == "faq" && defined(resposta)] | order(ordem asc){ pergunta, resposta }`)
+
+const POST_FIELDS = `"slug": slug.current, titulo, resumo, capa, data, autor, conteudo`
+
+export const POSTS_QUERY = defineQuery(
+  `*[_type == "post" && defined(slug.current)] | order(data desc){ ${POST_FIELDS} }`,
+)
+
+export const POST_QUERY = defineQuery(
+  `*[_type == "post" && slug.current == $slug][0]{ ${POST_FIELDS} }`,
+)

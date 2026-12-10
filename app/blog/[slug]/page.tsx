@@ -9,17 +9,15 @@ import { getBlogTextos, getPost, getPosts } from '@/lib/content'
 import { formatDate } from '@/lib/format'
 import { articleJsonLd, breadcrumbJsonLd, buildMetadata } from '@/lib/seo'
 
-export const dynamicParams = false
-
 type Props = { params: Promise<{ slug: string }> }
 
-export function generateStaticParams() {
-  return getPosts().map((p) => ({ slug: p.slug }))
+export async function generateStaticParams() {
+  return (await getPosts()).map((p) => ({ slug: p.slug }))
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  const post = getPost(slug)
+  const post = await getPost(slug)
   if (!post) return {}
   return buildMetadata({
     title: post.titulo,
@@ -33,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ArtigoPage({ params }: Props) {
   const { slug } = await params
-  const post = getPost(slug)
+  const post = await getPost(slug)
   if (!post) notFound()
   const convite = getBlogTextos()
 
@@ -65,7 +63,7 @@ export default async function ArtigoPage({ params }: Props) {
             className="my-8 h-auto w-full rounded-media"
           />
           <div className="text-lg">
-            <PostBody source={post.conteudo} />
+            <PostBody value={post.conteudo} />
           </div>
         </div>
       </article>

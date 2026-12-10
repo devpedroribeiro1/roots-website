@@ -2,8 +2,9 @@ import Image from 'next/image'
 import { getClientes } from '@/lib/content'
 
 /** Faixa de logos em scroll infinito, todos na mesma cor discreta (tons de cinza). Pausa no hover. */
-export function BrandStrip() {
-  const clientes = getClientes()
+export async function BrandStrip() {
+  const clientes = await getClientes()
+  if (clientes.length === 0) return null
   return (
     <section aria-label="Marcas atendidas pela Roots" className="group overflow-hidden border-b border-border-subtle bg-surface-page py-3">
       <ul className="m-0 flex w-max list-none items-center gap-x-16 p-0 animate-marquee group-hover:[animation-play-state:paused] motion-reduce:animate-none">

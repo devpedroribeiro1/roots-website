@@ -10,16 +10,18 @@ export function ClientCard({ cliente }: { cliente: Cliente }) {
         <Image src={logo} alt={`Logo ${nome}`} width={200} height={56} className="h-btn-lg w-auto self-start" />
         <div>
           <h3 className="text-2xl">{nome}</h3>
-          <p className="text-sm text-muted">
-            {segmento} · {cidade}
-          </p>
+          {(segmento || cidade) && (
+            <p className="text-sm text-muted">{[segmento, cidade].filter(Boolean).join(' · ')}</p>
+          )}
         </div>
       </header>
 
-      <div>
-        <p className="eyebrow mb-1">O que a Roots faz</p>
-        <p>{execucao}</p>
-      </div>
+      {execucao && (
+        <div>
+          <p className="eyebrow mb-1">O que a Roots faz</p>
+          <p>{execucao}</p>
+        </div>
+      )}
 
       {(resultado || periodo) && (
         <div className="rounded-md bg-surface-accent-soft p-4">
