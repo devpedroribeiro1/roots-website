@@ -162,12 +162,15 @@
   .hero-logo { filter: brightness(0) invert(1); opacity: 0.62; transition: opacity var(--duration-base) var(--ease-standard); }
   .hero-logo:hover { opacity: 1; }
 
-  @keyframes hero-marquee {
-    to { transform: translateX(-50%); }
+  /* Faixas movidas por JS (BrandMarqueeRow): arrastáveis na horizontal, rolagem vertical livre. */
+  .hero-marquee-track {
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    will-change: transform;
   }
-  .hero-marquee-track { animation: hero-marquee var(--hero-marquee-duration, 60s) linear infinite; }
-  .hero-marquee-track[data-direction='right'] { animation-direction: reverse; }
-  .hero-marquee:hover .hero-marquee-track { animation-play-state: paused; }
+  .hero-marquee-track[data-arrastando] { cursor: grabbing; }
 
   /* Bordas: os logos esmaecem e perdem foco gradualmente rumo aos cantos. */
   .hero-marquee {
