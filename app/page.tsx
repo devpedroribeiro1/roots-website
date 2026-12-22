@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { BrandStrip } from '@/components/home/BrandStrip'
 import { ClientsSection } from '@/components/home/ClientsSection'
 import { Diagnostic } from '@/components/home/Diagnostic'
 import { FaqList } from '@/components/home/FaqList'
@@ -23,7 +22,6 @@ export default async function HomePage() {
   return (
     <>
       <Hero />
-      <BrandStrip />
       <Diagnostic />
       <MethodSummary />
       <ServicesSummary />

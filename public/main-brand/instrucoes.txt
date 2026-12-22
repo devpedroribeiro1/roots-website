@@ -1,0 +1,3 @@
+Todas as imagens SVG são variantes da logo principal da Roots. Elas possuem fundo transparente.
+O nome de todas segue o padrão [cor do fundo]-[cor]-...-[cor].svg. Isso permite saber em que fundo cada imagem deve ser usada.
+Se for um local de fundo preto, ou cinza escuro, por exemplo, podem ser utilizadas as variantes preto-verde.svg ou preto-verde-branco.svg.

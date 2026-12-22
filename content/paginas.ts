@@ -2,10 +2,13 @@ import type { EtapaRoots, Pilares } from '@/lib/types'
 
 export const home = {
   hero: {
-    titulo: 'Seu anúncio traz gente. Nós trazemos cliente.',
+    // `destaque` é a segunda linha do título, em verde-limão; a palavra final ganha o traço de raiz.
+    titulo: 'Impulsionar traz gente,',
+    destaque: 'nós trazemos cliente.',
     subtitulo: 'Marketing digital com princípios, propósito e resultados.',
-    ctaPrincipal: 'Falar com a Roots',
-    ctaSecundario: 'Ver resultados',
+    cta: 'Agendar ligação',
+    ctaNota: 'Pelo WhatsApp, sem compromisso.',
+    marcas: 'Marcas atendidas pela Roots',
   },
   diagnostico: {
     titulo: 'Se você se reconhece aqui, o problema não é o algoritmo.',
@@ -132,7 +135,7 @@ export const blogPagina = {
 
 export const paginasMeta = {
   inicio: {
-    titulo: 'Roots Marketing Digital | Seu anúncio traz gente. Nós trazemos cliente.',
+    titulo: 'Roots Marketing Digital | Impulsionar traz gente, nós trazemos cliente.',
     descricao:
       'Marketing digital com princípios, propósito e resultados. Tráfego pago, conteúdo, social media, presença no Google e sites.',
   },

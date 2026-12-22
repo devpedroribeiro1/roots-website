@@ -184,15 +184,6 @@ const config: Config = {
     extend: {
       translate: { lift: v('hover-lift') },
       scale: { press: v('press-scale') },
-      keyframes: {
-        marquee: {
-          '0%': { transform: 'translateX(0)' },
-          '100%': { transform: 'translateX(-50%)' },
-        },
-      },
-      animation: {
-        marquee: 'marquee 80s linear infinite',
-      },
     },
   },
   plugins: [],
