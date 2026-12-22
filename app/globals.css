@@ -136,21 +136,20 @@
       filter: none;
     }
   }
-  @keyframes hero-root-draw {
-    from { stroke-dashoffset: 1; }
-    to { stroke-dashoffset: 0; }
+  /* Raiz sob "cliente.": cada ramo é revelado por um traço de máscara que percorre a curva. */
+  @keyframes hero-root-grow {
+    0% { stroke-dashoffset: 1; opacity: 0; }
+    3% { opacity: 1; }
+    100% { stroke-dashoffset: 0; opacity: 1; }
   }
   .hero-rise {
     animation: hero-rise 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
     animation-delay: var(--hero-delay, 0ms);
   }
-  .hero-root path {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: hero-root-draw 1100ms cubic-bezier(0.65, 0, 0.35, 1) 700ms forwards;
+  .hero-root mask path {
+    stroke-dasharray: 1 2;
+    animation: hero-root-grow var(--raiz-duracao) cubic-bezier(0.33, 1, 0.68, 1) var(--raiz-atraso) both;
   }
-  .hero-root path + path { animation-delay: 1250ms; animation-duration: 600ms; }
-  .hero-root path + path + path { animation-delay: 1450ms; }
 
   /* Luz suave atrás do emblema: o navy clareia no centro, sem halo colorido. */
   .hero-surface {

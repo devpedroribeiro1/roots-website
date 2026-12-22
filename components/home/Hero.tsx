@@ -3,27 +3,9 @@ import type { CSSProperties } from 'react'
 import { WhatsAppButton } from '@/components/ui/WhatsAppButton'
 import { getClientes, getHome } from '@/lib/content'
 import { HeroBrands } from './HeroBrands'
+import { RootFlourish } from './RootFlourish'
 
 const atraso = (ms: number) => ({ '--hero-delay': `${ms}ms` }) as CSSProperties
-
-/** Traço de raiz desenhado sob a última palavra do destaque: um fio principal e duas radículas. */
-function TracoRaiz() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 200 24"
-      preserveAspectRatio="none"
-      className="hero-root pointer-events-none absolute left-0 top-[92%] h-[0.34em] w-full overflow-visible text-lime-500"
-      fill="none"
-      stroke="currentColor"
-      strokeLinecap="round"
-    >
-      <path pathLength={1} vectorEffect="non-scaling-stroke" strokeWidth={2.5} d="M3 9 C 40 4, 78 13, 118 8 S 176 5, 197 10" />
-      <path pathLength={1} vectorEffect="non-scaling-stroke" strokeWidth={1.75} d="M82 10 C 89 14, 95 18, 108 21" />
-      <path pathLength={1} vectorEffect="non-scaling-stroke" strokeWidth={1.75} d="M150 7 C 156 11, 161 15, 172 17" />
-    </svg>
-  )
-}
 
 export async function Hero() {
   const { hero } = getHome()
@@ -58,12 +40,12 @@ export async function Hero() {
             {palavras.join(' ')}{' '}
             <span className="relative inline-block whitespace-nowrap">
               {ultima}
-              <TracoRaiz />
+              <RootFlourish inicio={700} />
             </span>
           </span>
         </h1>
 
-        <p className="hero-rise mt-6 max-w-[40rem] text-balance text-lg text-navy-200 md:text-xl" style={atraso(360)}>
+        <p className="hero-rise mt-8 max-w-[40rem] text-balance text-lg text-navy-200 md:text-xl" style={atraso(360)}>
           {hero.subtitulo}
         </p>
 
