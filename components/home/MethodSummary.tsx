@@ -17,7 +17,7 @@ export function MethodSummary() {
         <RootsMethodExplainer etapas={getMetodoRoots()} />
       </div>
       <div className="mt-8">
-        <ButtonLink href="/sobre" variant="outline" iconRight="arrow-right">
+        <ButtonLink href="/o-metodo" variant="outline" iconRight="arrow-right">
           {textos.link}
         </ButtonLink>
       </div>

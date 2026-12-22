@@ -16,7 +16,7 @@ export function Hero() {
           <WhatsAppButton origem="inicio:hero" variant="primary" size="lg">
             {hero.ctaPrincipal}
           </WhatsAppButton>
-          <ButtonLink href="#clientes" variant="outline-inverse" size="lg">
+          <ButtonLink href="/resultados" variant="outline-inverse" size="lg">
             {hero.ctaSecundario}
           </ButtonLink>
         </div>

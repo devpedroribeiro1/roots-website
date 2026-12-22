@@ -2,7 +2,7 @@ export type ButtonVariant = 'primary' | 'inverse' | 'outline' | 'outline-inverse
 export type ButtonSize = 'sm' | 'md' | 'lg'
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-button border font-ui font-semibold uppercase tracking-wide no-underline transition-colors duration-fast ease-standard active:scale-press motion-reduce:active:scale-100'
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-button border font-ui font-semibold uppercase tracking-wide no-underline transition-colors duration-fast ease-standard active:scale-press motion-reduce:active:scale-100'
 
 const variants: Record<ButtonVariant, string> = {
   primary:

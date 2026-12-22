@@ -17,9 +17,9 @@ export const home = {
   },
   metodo: {
     titulo: 'Estrutura, não achismo.',
-    link: 'Conheça a Roots',
+    link: 'Conheça o Método',
   },
-  servicos: { titulo: 'O que a Roots faz.', link: 'Ver todos os serviços' },
+  servicos: { titulo: 'O que a Roots faz.', link: 'Ver todas as soluções' },
   clientes: { titulo: 'O que os clientes dizem.' },
   comoFunciona: {
     titulo: 'Como funciona',
@@ -72,14 +72,11 @@ export const metodoRoots: EtapaRoots[] = [
   },
 ]
 
-export const sobre = {
-  titulo: 'A Roots',
+export const oMetodo = {
+  titulo: 'O Método',
   descricao:
     'Agência de marketing digital com atuação em todo o Brasil. Marketing digital com princípios, propósito e resultados.',
-  metodo: {
-    titulo: 'Método ROOTS',
-    intro: 'Cinco etapas, uma por letra. Clique em cada uma para entender o que fazemos nela.',
-  },
+  metodoIntro: 'Cinco etapas, uma por letra. Clique em cada uma para entender o que fazemos nela.',
   comoTrabalhamos: {
     titulo: 'Como trabalhamos',
     pilares: {
@@ -109,6 +106,20 @@ export const sobre = {
   },
 }
 
+export const resultados = {
+  titulo: 'Resultados',
+  descricao:
+    'O que a Roots já conquistou com os parceiros, o que eles dizem sobre o trabalho e os sites que colocamos no ar.',
+  vazio: 'Os primeiros cases estão chegando. Enquanto isso, fale com a gente.',
+  numeros: { titulo: 'Resultados com parceiros' },
+  depoimentos: { titulo: 'O que os parceiros dizem' },
+  sites: { titulo: 'Sites realizados', link: 'Visitar site' },
+  fechamento: {
+    titulo: 'O próximo resultado pode ser o seu.',
+    cta: 'Conversar no WhatsApp',
+  },
+}
+
 export const blogPagina = {
   titulo: 'Blog',
   descricao:
@@ -125,14 +136,19 @@ export const paginasMeta = {
     descricao:
       'Marketing digital com princípios, propósito e resultados. Tráfego pago, conteúdo, social media, presença no Google e sites.',
   },
-  servicos: {
-    titulo: 'Serviços',
+  solucoes: {
+    titulo: 'Soluções',
     descricao:
       'Tráfego pago, conteúdo e copy, social media, presença no Google e sites. O que a Roots faz.',
   },
-  sobre: {
-    titulo: 'Sobre a Roots',
+  oMetodo: {
+    titulo: 'O Método ROOTS',
     descricao:
       'Agência de marketing digital com atuação em todo o Brasil. Conheça o método ROOTS e quem executa.',
+  },
+  resultados: {
+    titulo: 'Resultados',
+    descricao:
+      'Resultados que a Roots já conquistou com os parceiros, o que eles dizem sobre o trabalho e os sites já entregues.',
   },
 }

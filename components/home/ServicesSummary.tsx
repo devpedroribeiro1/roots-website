@@ -28,7 +28,7 @@ export function ServicesSummary() {
         ))}
       </ul>
       <div className="mt-8">
-        <ButtonLink href="/servicos" variant="outline" iconRight="arrow-right">
+        <ButtonLink href="/solucoes" variant="outline" iconRight="arrow-right">
           {textos.link}
         </ButtonLink>
       </div>

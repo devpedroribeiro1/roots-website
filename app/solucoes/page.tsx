@@ -6,16 +6,16 @@ import { getPaginaMeta, getServicos, getServicosIcones, getServicosTitulo } from
 import { buildMetadata } from '@/lib/seo'
 
 export function generateMetadata(): Metadata {
-  const meta = getPaginaMeta().servicos
-  return buildMetadata({ title: meta.titulo, description: meta.descricao, path: '/servicos' })
+  const meta = getPaginaMeta().solucoes
+  return buildMetadata({ title: meta.titulo, description: meta.descricao, path: '/solucoes' })
 }
 
-export default function ServicosPage() {
+export default function SolucoesPage() {
   const icones = getServicosIcones()
   return (
     <>
-      <Section labelledBy="servicos-h1">
-        <h1 id="servicos-h1" className="max-w-narrow text-4xl md:text-5xl">
+      <Section labelledBy="solucoes-h1">
+        <h1 id="solucoes-h1" className="max-w-narrow text-4xl md:text-5xl">
           {getServicosTitulo()}
         </h1>
         <ul className="m-0 mt-8 grid list-none gap-5 p-0 md:grid-cols-2">
@@ -40,7 +40,7 @@ export default function ServicosPage() {
           ))}
         </ul>
       </Section>
-      <ClosingCta origem="servicos" titulo="Vamos conversar sobre o seu negócio?" cta="Conversar no WhatsApp" />
+      <ClosingCta origem="solucoes" titulo="Vamos conversar sobre o seu negócio?" cta="Conversar no WhatsApp" />
     </>
   )
 }

@@ -4,6 +4,10 @@ export const CLIENTES_QUERY = defineQuery(`*[_type == "cliente"] | order(destaqu
   "slug": slug.current, nome, logo, segmento, cidade, execucao, resultado, periodo, depoimento, destaque, ordem
 }`)
 
+export const SITES_QUERY = defineQuery(`*[_type == "site" && defined(url)] | order(ordem asc){
+  nome, url, imagem, "imagemAlt": imagem.alt, tipo, descricao, "cliente": cliente->{ nome, segmento }
+}`)
+
 export const FAQ_QUERY = defineQuery(`*[_type == "faq" && defined(resposta)] | order(ordem asc){ pergunta, resposta }`)
 
 const POST_FIELDS = `"slug": slug.current, titulo, resumo, capa, data, autor, conteudo`

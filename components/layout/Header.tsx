@@ -26,7 +26,7 @@ export function Header() {
   }, [open])
 
   const linkClass = (href: string) =>
-    `font-ui text-sm font-semibold uppercase tracking-wide no-underline ${
+    `whitespace-nowrap font-ui text-sm font-semibold uppercase tracking-wide no-underline ${
       isActive(pathname, href) ? 'text-navy-900 underline underline-offset-8' : 'text-navy-600'
     } hover:text-navy-900`
 
@@ -37,7 +37,7 @@ export function Header() {
           <Logo variant="navy-on-white" />
         </Link>
 
-        <nav aria-label="Principal" className="hidden items-center gap-6 md:flex">
+        <nav aria-label="Principal" className="hidden items-center gap-6 lg:flex">
           {navLinks.map((l) => (
             <Link
               key={l.href}
@@ -55,7 +55,7 @@ export function Header() {
 
         <button
           type="button"
-          className="inline-flex h-btn-md w-btn-md items-center justify-center rounded-pill border border-border-subtle text-navy-900 hover:bg-gray-100 md:hidden"
+          className="inline-flex h-btn-md w-btn-md items-center justify-center rounded-pill border border-border-subtle text-navy-900 hover:bg-gray-100 lg:hidden"
           aria-label={open ? 'Fechar menu' : 'Abrir menu'}
           aria-expanded={open}
           aria-controls="menu-mobile"
@@ -69,7 +69,7 @@ export function Header() {
         <nav
           id="menu-mobile"
           aria-label="Principal"
-          className="border-t border-border-subtle bg-surface-page px-gutter pb-5 pt-4 md:hidden"
+          className="border-t border-border-subtle bg-surface-page px-gutter pb-5 pt-4 lg:hidden"
         >
           <ul className="m-0 flex list-none flex-col gap-1 p-0">
             {navLinks.map((l) => (

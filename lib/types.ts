@@ -14,6 +14,16 @@ export type Cliente = {
   ordem: number
 }
 
+export type Site = {
+  nome: string
+  url: string
+  imagem: string // URL da imagem
+  imagemAlt?: string
+  tipo: string
+  descricao?: string
+  cliente?: { nome: string; segmento?: string }
+}
+
 export type Post = {
   slug: string
   titulo: string

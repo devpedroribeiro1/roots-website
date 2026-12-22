@@ -3,13 +3,13 @@
  * /content diretamente. Clientes, FAQ e posts vêm do Sanity; o restante, de /content.
  */
 import { politicaPrivacidade, termosUso } from '@/content/legal'
-import { blogPagina, home, metodoRoots, paginasMeta, sobre } from '@/content/paginas'
+import { blogPagina, home, metodoRoots, oMetodo, paginasMeta, resultados } from '@/content/paginas'
 import { servicos, servicosIcones, servicosTitulo } from '@/content/servicos'
 import type { SanityImageSource } from '@sanity/image-url'
 import { urlFor } from './sanity/image'
 import { sanityFetch } from './sanity/client'
-import { CLIENTES_QUERY, FAQ_QUERY, POST_QUERY, POSTS_QUERY } from './sanity/queries'
-import type { Cliente, EtapaRoots, FAQ, PaginaLegal, Post, Servico } from './types'
+import { CLIENTES_QUERY, FAQ_QUERY, POST_QUERY, POSTS_QUERY, SITES_QUERY } from './sanity/queries'
+import type { Cliente, EtapaRoots, FAQ, PaginaLegal, Post, Servico, Site } from './types'
 
 export const POSTS_PER_PAGE = 9
 
@@ -17,6 +17,12 @@ export const POSTS_PER_PAGE = 9
 export async function getClientes(): Promise<Cliente[]> {
   const items = await sanityFetch<Array<Omit<Cliente, 'logo'> & { logo: SanityImageSource }>>(CLIENTES_QUERY)
   return items.map((c) => ({ ...c, logo: urlFor(c.logo).url() }))
+}
+
+/** Sites entregues pela Roots, por `ordem`. */
+export async function getSites(): Promise<Site[]> {
+  const items = await sanityFetch<Array<Omit<Site, 'imagem'> & { imagem: SanityImageSource }>>(SITES_QUERY)
+  return items.map((s) => ({ ...s, imagem: urlFor(s.imagem).width(1200).height(750).fit('crop').url() }))
 }
 
 export function getServicos(): Servico[] {
@@ -37,8 +43,11 @@ export function getMetodoRoots(): EtapaRoots[] {
 export function getHome() {
   return home
 }
-export function getSobre() {
-  return sobre
+export function getOMetodo() {
+  return oMetodo
+}
+export function getResultadosTextos() {
+  return resultados
 }
 export function getBlogTextos() {
   return blogPagina

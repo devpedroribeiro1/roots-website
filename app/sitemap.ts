@@ -3,7 +3,7 @@ import { siteUrl } from '@/lib/config'
 import { getPosts, getPostsPage } from '@/lib/content'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const estaticas = ['/', '/servicos', '/sobre', '/blog', '/politica-de-privacidade', '/termos-de-uso']
+  const estaticas = ['/', '/solucoes', '/o-metodo', '/resultados', '/blog', '/politica-de-privacidade', '/termos-de-uso']
   const { totalPages } = await getPostsPage(1)
   const paginacao = Array.from({ length: Math.max(0, totalPages - 1) }, (_, i) => `/blog/pagina/${i + 2}`)
 

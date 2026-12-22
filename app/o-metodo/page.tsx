@@ -2,31 +2,25 @@ import type { Metadata } from 'next'
 import { RootsMethodExplainer } from '@/components/method/RootsMethodExplainer'
 import { ClosingCta } from '@/components/ui/ClosingCta'
 import { Section } from '@/components/ui/Section'
-import { getMetodoRoots, getPaginaMeta, getSobre } from '@/lib/content'
+import { getMetodoRoots, getOMetodo, getPaginaMeta } from '@/lib/content'
 import { buildMetadata } from '@/lib/seo'
 
 export function generateMetadata(): Metadata {
-  const meta = getPaginaMeta().sobre
-  return buildMetadata({ title: meta.titulo, description: meta.descricao, path: '/sobre' })
+  const meta = getPaginaMeta().oMetodo
+  return buildMetadata({ title: meta.titulo, description: meta.descricao, path: '/o-metodo' })
 }
 
-export default function SobrePage() {
-  const sobre = getSobre()
-  const { pilares } = sobre.comoTrabalhamos
+export default function OMetodoPage() {
+  const pagina = getOMetodo()
+  const { pilares } = pagina.comoTrabalhamos
   return (
     <>
-      <Section labelledBy="sobre-h1">
-        <h1 id="sobre-h1" className="text-4xl md:text-5xl">
-          {sobre.titulo}
+      <Section labelledBy="metodo-h1">
+        <h1 id="metodo-h1" className="text-4xl md:text-5xl">
+          {pagina.titulo}
         </h1>
-        <p className="mt-5 max-w-narrow text-lg">{sobre.descricao}</p>
-      </Section>
-
-      <Section divider labelledBy="metodo-h2">
-        <h2 id="metodo-h2" className="text-3xl md:text-4xl">
-          {sobre.metodo.titulo}
-        </h2>
-        <p className="mt-4 max-w-narrow text-lg">{sobre.metodo.intro}</p>
+        <p className="mt-5 max-w-narrow text-lg">{pagina.descricao}</p>
+        <p className="mt-4 max-w-narrow text-lg">{pagina.metodoIntro}</p>
         <div className="mt-8">
           <RootsMethodExplainer etapas={getMetodoRoots()} />
         </div>
@@ -34,7 +28,7 @@ export default function SobrePage() {
 
       <Section divider labelledBy="como-trabalhamos-h2">
         <h2 id="como-trabalhamos-h2" className="text-3xl md:text-4xl">
-          {sobre.comoTrabalhamos.titulo}
+          {pagina.comoTrabalhamos.titulo}
         </h2>
         <div className="mt-8 grid gap-8 md:grid-cols-2">
           <div>
@@ -62,11 +56,11 @@ export default function SobrePage() {
 
       <Section tone="navy" labelledBy="quem-faz-h2">
         <h2 id="quem-faz-h2" className="text-3xl md:text-4xl">
-          {sobre.quemFaz.titulo}
+          {pagina.quemFaz.titulo}
         </h2>
-        <p className="mt-4 max-w-narrow text-lg">{sobre.quemFaz.texto}</p>
+        <p className="mt-4 max-w-narrow text-lg">{pagina.quemFaz.texto}</p>
         <dl className="m-0 mt-8 grid gap-5 md:grid-cols-3">
-          {sobre.quemFaz.numeros.map((n) => (
+          {pagina.quemFaz.numeros.map((n) => (
             <div key={n.rotulo} className="rounded-card border border-navy-700 p-6">
               <dt className="eyebrow">{n.rotulo}</dt>
               <dd className="m-0 mt-2 font-heading text-2xl text-on-inverse">{n.valor}</dd>
@@ -75,7 +69,7 @@ export default function SobrePage() {
         </dl>
       </Section>
 
-      <ClosingCta origem="sobre" titulo="Vamos conversar sobre o seu negócio?" cta="Conversar no WhatsApp" />
+      <ClosingCta origem="o-metodo" titulo="Vamos conversar sobre o seu negócio?" cta="Conversar no WhatsApp" />
     </>
   )
 }
