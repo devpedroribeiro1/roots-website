@@ -189,7 +189,7 @@
       -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
       mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
     }
-    .hero-edge { width: 26%; }
+    .hero-edge { width: 22%; }
   }
   .hero-edge[data-side='left'] { left: 0; --edge-dir: to left; }
   .hero-edge[data-side='right'] { right: 0; --edge-dir: to right; }

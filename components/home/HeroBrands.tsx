@@ -18,13 +18,13 @@ export function HeroBrands({ clientes, rotulo }: { clientes: Cliente[]; rotulo: 
     <div role="group" aria-labelledby="hero-marcas" className="hero-rise pb-7 md:pb-8" style={{ '--hero-delay': '620ms' } as CSSProperties}>
       <p
         id="hero-marcas"
-        className="mx-auto mb-5 flex w-full max-w-container items-center justify-center gap-4 px-gutter text-center font-ui text-xs font-semibold uppercase tracking-[0.22em] text-navy-200"
+        className="mx-auto mb-5 flex w-full max-w-narrow items-center justify-center gap-4 px-gutter text-center font-ui text-xs font-semibold uppercase tracking-[0.22em] text-navy-200"
       >
         <span aria-hidden="true" className="hidden h-px flex-1 bg-navy-700 sm:block" />
         {rotulo}
         <span aria-hidden="true" className="hidden h-px flex-1 bg-navy-700 sm:block" />
       </p>
-      <div className="hero-marquee relative flex flex-col gap-5 overflow-hidden">
+      <div className="hero-marquee relative mx-auto flex w-full max-w-narrow flex-col gap-5 overflow-hidden">
         <BrandMarqueeRow clientes={cima} velocidade={VELOCIDADE_CIMA} />
         {baixo.length > 0 && <BrandMarqueeRow clientes={baixo} velocidade={VELOCIDADE_BAIXO} />}
         {(['left', 'right'] as const).map((lado) => (

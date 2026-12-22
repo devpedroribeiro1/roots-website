@@ -4,8 +4,8 @@ import Image from 'next/image'
 import { useEffect, useRef } from 'react'
 import type { Cliente } from '@/lib/types'
 
-/** Cada metade da faixa precisa cobrir telas largas para o loop não mostrar vão. */
-const LOGOS_POR_METADE = 16
+/** Cada metade da faixa precisa ser mais larga que a área visível (max-w-narrow) para o loop não mostrar vão. */
+const LOGOS_POR_METADE = 8
 /** Constante de tempo (s) da volta ao fluxo depois de solta: quanto menor, mais rápido ela retoma. */
 const RETORNO = 0.3
 /** Fração da velocidade do gesto que a faixa herda ao ser solta. */
