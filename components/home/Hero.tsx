@@ -20,7 +20,7 @@ export async function Hero() {
     >
       <div className="mx-auto flex w-full max-w-container flex-1 flex-col items-center justify-center px-gutter pb-[clamp(20px,4.5svh,48px)] pt-[clamp(20px,5.6svh,64px)] text-center">
         <Image
-          src="/brand/svg/emblema-azul-verde-branco.svg"
+          src="/brand/svg/emblema-verde.svg"
           alt=""
           width={680}
           height={670}
