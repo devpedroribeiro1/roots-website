@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import { MuralDepoimentos, filtrarComDepoimento } from '@/components/depoimentos/Depoimentos'
 import { ClosingCta } from '@/components/ui/ClosingCta'
 import { Icon } from '@/components/ui/Icon'
 import { Section } from '@/components/ui/Section'
@@ -16,7 +17,7 @@ export default async function ResultadosPage() {
   const textos = getResultadosTextos()
   const [clientes, sites] = await Promise.all([getClientes(), getSites()])
   const comResultado = clientes.filter((c) => c.resultado)
-  const comDepoimento = clientes.filter((c) => c.depoimento?.texto)
+  const comDepoimento = filtrarComDepoimento(clientes)
   const vazio = comResultado.length === 0 && comDepoimento.length === 0 && sites.length === 0
 
   return (
@@ -65,23 +66,13 @@ export default async function ResultadosPage() {
       )}
 
       {comDepoimento.length > 0 && (
-        <Section tone="navy" labelledBy="depoimentos-h2">
+        <Section tone="navy" id="depoimentos" labelledBy="depoimentos-h2">
           <h2 id="depoimentos-h2" className="text-3xl md:text-4xl">
             {textos.depoimentos.titulo}
           </h2>
-          <ul className="m-0 mt-8 grid list-none gap-8 p-0 md:grid-cols-2">
-            {comDepoimento.map((c) => (
-              <li key={c.slug}>
-                <figure className="m-0 border-l-strong border-lime-500 pl-5">
-                  <blockquote className="m-0 font-heading text-xl text-on-inverse">“{c.depoimento!.texto}”</blockquote>
-                  <figcaption className="mt-3 text-sm text-navy-200">
-                    {[c.depoimento!.autor, c.depoimento!.cargo].filter(Boolean).join(' · ')}
-                    <span className="eyebrow mt-1 block">{c.nome}</span>
-                  </figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-8">
+            <MuralDepoimentos clientes={comDepoimento} />
+          </div>
         </Section>
       )}
 

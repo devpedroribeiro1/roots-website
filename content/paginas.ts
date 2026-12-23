@@ -33,7 +33,7 @@ export const home = {
     link: 'Conheça o Método',
   },
   servicos: { titulo: 'O que a Roots faz.', link: 'Ver todas as soluções' },
-  clientes: { titulo: 'O que os clientes dizem.' },
+  clientes: { titulo: 'O que os clientes dizem.', link: 'Ver resultados' },
   comoFunciona: {
     titulo: 'Como funciona',
     passos: [

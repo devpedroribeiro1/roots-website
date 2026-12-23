@@ -162,6 +162,16 @@
   .hero-logo { filter: brightness(0) invert(1); opacity: 0.62; transition: opacity var(--duration-base) var(--ease-standard); }
   .hero-logo:hover { opacity: 1; }
 
+  /* Depoimentos: logo do cliente em branco sobre o navy. */
+  .logo-sobre-escuro { filter: brightness(0) invert(1); opacity: 0.85; }
+
+  /* Aspas do layout em lima; a de abertura fica pendurada fora da margem do texto. */
+  .depoimento-citacao p { position: relative; }
+  .depoimento-citacao p::before,
+  .depoimento-citacao p::after { color: var(--lime-500); }
+  .depoimento-citacao p::before { content: '\201C'; position: absolute; right: 100%; padding-right: 0.08em; }
+  .depoimento-citacao p::after { content: '\201D'; }
+
   /* Faixas movidas por JS (BrandMarqueeRow): arrastáveis na horizontal, rolagem vertical livre. */
   .hero-marquee-track {
     cursor: grab;
