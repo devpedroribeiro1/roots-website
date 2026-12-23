@@ -11,15 +11,25 @@ export const home = {
     marcas: 'Marcas atendidas pela Roots',
   },
   diagnostico: {
-    titulo: 'Se você se reconhece aqui, o problema não é o algoritmo.',
+    titulo: 'Se você se reconhece aqui, o problema não está onde parece.',
     itens: [
       'Investe em anúncio e não sabe exatamente o que foi convertido em resultado.',
       'Busca seu serviço e encontra o concorrente primeiro.',
       'O mês bom depende de indicação, não de processo.',
     ],
+    // a virada: os suspeitos de sempre são riscados e o veredito aparece em seguida
+    suspeitosIntro: 'Quando o resultado não vem, a culpa costuma ir para',
+    suspeitos: ['o algoritmo', 'a verba', 'a plataforma'],
+    suspeitosLeitura: 'o algoritmo, a verba ou a plataforma. Nenhum deles é o problema.',
+    veredito: 'Mas o que falta é',
+    vereditoDestaque: 'estrutura.',
+    vereditoTexto:
+      'Anúncio sem método traz gente. Estrutura e método são o que transformam gente em cliente.',
   },
   metodo: {
     titulo: 'Estrutura, não achismo.',
+    intro:
+      'Nossa estrutura tem nome: o Método ROOTS. Cinco etapas em ordem, cada uma apoiada na anterior. Clique em cada letra para ver o que fazemos nela.',
     link: 'Conheça o Método',
   },
   servicos: { titulo: 'O que a Roots faz.', link: 'Ver todas as soluções' },

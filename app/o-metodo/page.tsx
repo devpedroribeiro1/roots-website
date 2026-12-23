@@ -21,7 +21,7 @@ export default function OMetodoPage() {
         </h1>
         <p className="mt-5 max-w-narrow text-lg">{pagina.descricao}</p>
         <p className="mt-4 max-w-narrow text-lg">{pagina.metodoIntro}</p>
-        <div className="mt-8">
+        <div className="mt-8 max-w-narrow">
           <RootsMethodExplainer etapas={getMetodoRoots()} />
         </div>
       </Section>
