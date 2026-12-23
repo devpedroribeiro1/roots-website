@@ -158,6 +158,27 @@
       var(--navy-900);
   }
 
+  /*
+   * Vinheta do fechamento lime, como a da Hero: claro onde está o conteúdo,
+   * mais fechado nas bordas. O centro acompanha o bloco de texto, que é
+   * alinhado à esquerda no container (1200px) e tem no máximo 760px de largura.
+   */
+  .fechamento-surface {
+    --vinheta-x: calc(
+      max(0px, (100% - 1200px) / 2) + var(--gutter) + min(380px, (min(100%, 1200px) - 2 * var(--gutter)) / 2)
+    );
+    --vinheta-tamanho: 90% 110%;
+    background-image: radial-gradient(
+      var(--vinheta-tamanho) at var(--vinheta-x) 50%,
+      var(--lime-500) 0%,
+      var(--lime-500) 25%,
+      var(--lime-600) 100%
+    );
+  }
+  @media (min-width: 768px) {
+    .fechamento-surface { --vinheta-tamanho: 900px 120%; }
+  }
+
   /* Logos dos clientes em branco uniforme, qualquer que seja a cor original. */
   .hero-logo { filter: brightness(0) invert(1); opacity: 0.62; transition: opacity var(--duration-base) var(--ease-standard); }
   .hero-logo:hover { opacity: 1; }

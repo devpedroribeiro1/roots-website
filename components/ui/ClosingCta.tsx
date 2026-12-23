@@ -14,7 +14,7 @@ export function ClosingCta({
   cta: string
 }) {
   return (
-    <Section tone="lime" labelledBy="fechamento-titulo">
+    <Section tone="lime" labelledBy="fechamento-titulo" className="fechamento-surface">
       <div className="max-w-narrow">
         <h2 id="fechamento-titulo" className="text-3xl md:text-4xl">
           {titulo}
