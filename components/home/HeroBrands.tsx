@@ -15,16 +15,16 @@ export function HeroBrands({ clientes, rotulo }: { clientes: Cliente[]; rotulo: 
   const cima = clientes.filter((_, i) => i % 2 === 0)
   const baixo = clientes.filter((_, i) => i % 2 === 1)
   return (
-    <div role="group" aria-labelledby="hero-marcas" className="hero-rise pb-7 md:pb-8" style={{ '--hero-delay': '620ms' } as CSSProperties}>
+    <div role="group" aria-labelledby="hero-marcas" className="hero-rise pb-[clamp(16px,4.2svh,48px)]" style={{ '--hero-delay': '620ms' } as CSSProperties}>
       <p
         id="hero-marcas"
-        className="mx-auto mb-5 flex w-full max-w-narrow items-center justify-center gap-4 px-gutter text-center font-ui text-xs font-semibold uppercase tracking-[0.22em] text-navy-200"
+        className="mx-auto mb-[clamp(12px,2.4svh,24px)] flex w-full max-w-narrow items-center justify-center gap-4 px-gutter text-center font-ui text-xs font-semibold uppercase tracking-[0.22em] text-navy-200"
       >
         <span aria-hidden="true" className="hidden h-px flex-1 bg-navy-700 sm:block" />
         {rotulo}
         <span aria-hidden="true" className="hidden h-px flex-1 bg-navy-700 sm:block" />
       </p>
-      <div className="hero-marquee relative mx-auto flex w-full max-w-narrow flex-col gap-5 overflow-hidden">
+      <div className="hero-marquee relative mx-auto flex w-full max-w-narrow flex-col gap-[clamp(12px,2.6svh,24px)] overflow-hidden">
         <BrandMarqueeRow clientes={cima} velocidade={VELOCIDADE_CIMA} />
         {baixo.length > 0 && <BrandMarqueeRow clientes={baixo} velocidade={VELOCIDADE_BAIXO} />}
         {(['left', 'right'] as const).map((lado) => (
