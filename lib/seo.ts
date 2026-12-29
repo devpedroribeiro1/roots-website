@@ -2,7 +2,15 @@ import type { Metadata } from 'next'
 import { config, isPending, siteUrl } from './config'
 import type { FAQ, Post } from './types'
 
-const OG_FALLBACK = '/brand/webp/logo-lime-on-navy.webp'
+const LOGO = '/brand/webp/logo-lime-on-navy.webp'
+
+/** Imagem de compartilhamento padrão, gerada em app/opengraph-image.tsx. */
+const OG_PADRAO = {
+  url: '/opengraph-image',
+  width: 1200,
+  height: 630,
+  alt: 'Roots Marketing Digital: Antes dos frutos, existem as raízes.',
+}
 
 type MetaInput = {
   title: string
@@ -24,7 +32,7 @@ export function buildMetadata({
   absoluteTitle,
 }: MetaInput): Metadata {
   const url = `${siteUrl}${path}`
-  const img = image ?? OG_FALLBACK
+  const img = image ? { url: image, alt: title } : OG_PADRAO
   const fullTitle = absoluteTitle ? title : `${title} | ${config.nomeFantasia}`
   return {
     title: absoluteTitle ? { absolute: title } : title,
@@ -37,10 +45,10 @@ export function buildMetadata({
       siteName: config.nomeFantasia,
       locale: 'pt_BR',
       type,
-      images: [{ url: img }],
+      images: [img],
       ...(publishedTime ? { publishedTime } : {}),
     },
-    twitter: { card: 'summary', title: fullTitle, description, images: [img] },
+    twitter: { card: 'summary_large_image', title: fullTitle, description, images: [{ url: img.url, alt: img.alt }] },
   }
 }
 
@@ -54,7 +62,7 @@ export function professionalServiceJsonLd(): Record<string, unknown> {
     name: config.nomeFantasia,
     url: siteUrl,
     logo: `${siteUrl}/brand/webp/logo-navy-on-white.webp`,
-    image: `${siteUrl}${OG_FALLBACK}`,
+    image: `${siteUrl}${LOGO}`,
     telephone: `+${config.whatsapp.numero}`,
     email: config.email,
     areaServed: { '@type': 'Country', name: 'Brasil' },

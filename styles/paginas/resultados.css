@@ -1,0 +1,51 @@
+/*
+ * Estilos exclusivos da página Resultados (/resultados).
+ * CSS puro: sem @layer e sem @apply (este arquivo é importado antes do Tailwind).
+ * Prefixe todas as classes com "resultados-" e use só tokens.
+ */
+
+/* Índice da abertura: a seta aponta para baixo, onde a seção está. */
+.resultados-indice svg { transform: rotate(90deg); transition: transform var(--duration-base) var(--ease-standard); }
+.resultados-indice:hover svg { transform: translateY(3px) rotate(90deg); }
+
+/* Sites: o link do nome cobre a imagem e o texto. */
+.resultados-site-link::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-card); }
+.resultados-site-link:focus-visible { outline: none; }
+.resultados-site-link:focus-visible::after { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
+
+/*
+ * Clientes: nomes corridos. Cada nome traz o ponto no recuo à sua esquerda; a
+ * lista é puxada para a esquerda pelo mesmo recuo e o contêiner corta a sobra.
+ * Assim, o ponto do primeiro nome de cada linha some e nenhuma linha começa nem
+ * termina com ponto, qualquer que seja a quebra.
+ */
+.resultados-clientes { --recuo: var(--space-7); overflow-x: clip; }
+.resultados-clientes-lista {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: var(--space-4);
+  margin: 0 0 0 calc(var(--recuo) * -1);
+}
+.resultados-cliente { min-width: 0; padding-left: var(--recuo); }
+.resultados-cliente-nome {
+  position: relative;
+  display: block;
+  font-size: clamp(1.75rem, 1.2rem + 2.6vw, 3.5rem);
+  line-height: 1.2;
+  letter-spacing: var(--tracking-tightest);
+}
+.resultados-cliente-nome::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--recuo) / -2);
+  top: 0.68em; /* meio da altura do x */
+  width: 0.2em;
+  height: 0.2em;
+  border-radius: var(--radius-pill);
+  background: var(--lime-700);
+  transform: translate(-50%, -50%);
+}
+@media (min-width: 768px) {
+  .resultados-clientes { --recuo: var(--space-9); }
+  .resultados-clientes-lista { row-gap: var(--space-5); }
+}

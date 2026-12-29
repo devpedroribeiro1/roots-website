@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import type { Cliente } from '@/lib/types'
-import { BrandMarqueeRow } from './BrandMarqueeRow'
+import { FaixasDeMarcas } from './BrandMarqueeRow'
 
 /** Velocidade automática das faixas, em px/s: a de cima vai para a esquerda, a de baixo para a direita. */
 const VELOCIDADE_CIMA = -22
@@ -12,8 +12,9 @@ const VELOCIDADE_BAIXO = 18
  * Nas bordas, os logos esmaecem e perdem foco.
  */
 export function HeroBrands({ clientes, rotulo }: { clientes: Cliente[]; rotulo: string }) {
-  const cima = clientes.filter((_, i) => i % 2 === 0)
-  const baixo = clientes.filter((_, i) => i % 2 === 1)
+  const marcas = clientes.map(({ slug, nome, logo }) => ({ slug, nome, logo }))
+  const cima = marcas.filter((_, i) => i % 2 === 0)
+  const baixo = marcas.filter((_, i) => i % 2 === 1)
   return (
     <div role="group" aria-labelledby="hero-marcas" className="hero-rise pb-[clamp(16px,4.2svh,48px)]" style={{ '--hero-delay': '620ms' } as CSSProperties}>
       <p
@@ -24,9 +25,12 @@ export function HeroBrands({ clientes, rotulo }: { clientes: Cliente[]; rotulo: 
         {rotulo}
         <span aria-hidden="true" className="hidden h-px flex-1 bg-navy-700 sm:block" />
       </p>
-      <div className="hero-marquee relative mx-auto flex w-full max-w-narrow flex-col gap-[clamp(12px,2.6svh,24px)] overflow-hidden">
-        <BrandMarqueeRow clientes={cima} velocidade={VELOCIDADE_CIMA} />
-        {baixo.length > 0 && <BrandMarqueeRow clientes={baixo} velocidade={VELOCIDADE_BAIXO} />}
+      <FaixasDeMarcas
+        faixas={[
+          { clientes: cima, velocidade: VELOCIDADE_CIMA },
+          ...(baixo.length > 0 ? [{ clientes: baixo, velocidade: VELOCIDADE_BAIXO }] : []),
+        ]}
+      >
         {(['left', 'right'] as const).map((lado) => (
           <span key={lado} aria-hidden="true" className="hero-edge" data-side={lado}>
             <span />
@@ -34,7 +38,7 @@ export function HeroBrands({ clientes, rotulo }: { clientes: Cliente[]; rotulo: 
             <span />
           </span>
         ))}
-      </div>
+      </FaixasDeMarcas>
     </div>
   )
 }

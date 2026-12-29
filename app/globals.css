@@ -5,6 +5,12 @@
 @import url("../styles/tokens/radii.css");
 @import url("../styles/tokens/elevation.css");
 @import url("../styles/tokens/motion.css");
+@import url("../styles/paginas/comum.css");
+@import url("../styles/paginas/solucoes.css");
+@import url("../styles/paginas/o-metodo.css");
+@import url("../styles/paginas/resultados.css");
+@import url("../styles/paginas/blog.css");
+@import url("../styles/paginas/legal.css");
 
 @tailwind base;
 @tailwind components;
@@ -76,8 +82,10 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
     scroll-behavior: auto !important;
   }
 }

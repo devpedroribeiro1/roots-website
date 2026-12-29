@@ -1,36 +1,57 @@
 import Image from 'next/image'
-import { PortableText, type PortableTextBlock, type PortableTextComponents } from 'next-sanity'
+import { PortableText, type PortableTextBlock, type PortableTextBlockComponent, type PortableTextComponents } from 'next-sanity'
+import { siteUrl } from '@/lib/config'
 import { urlFor } from '@/lib/sanity/image'
+import { dimensoesDaImagem, type TituloArtigo } from './texto'
 
-const components: PortableTextComponents = {
-  block: {
-    h2: ({ children }) => <h2 className="mb-4 mt-8 text-3xl">{children}</h2>,
-    h3: ({ children }) => <h3 className="mb-3 mt-6 text-2xl">{children}</h3>,
-    normal: ({ children }) => <p className="mb-5">{children}</p>,
-    blockquote: ({ children }) => (
-      <blockquote className="my-6 border-l-strong border-navy-900 pl-4 font-heading text-lg text-heading">
-        {children}
-      </blockquote>
-    ),
-  },
-  list: {
-    bullet: ({ children }) => <ul className="mb-5 list-disc pl-6">{children}</ul>,
-    number: ({ children }) => <ol className="mb-5 list-decimal pl-6">{children}</ol>,
-  },
-  listItem: { bullet: ({ children }) => <li className="mb-2">{children}</li>, number: ({ children }) => <li className="mb-2">{children}</li> },
-  types: {
-    image: ({ value }) => (
-      <Image
-        src={urlFor(value).width(1520).url()}
-        alt={value.alt ?? ''}
-        width={760}
-        height={428}
-        className="my-6 h-auto w-full rounded-media"
-      />
-    ),
-  },
+const externo = (href: string) => /^https?:\/\//.test(href) && !href.startsWith(siteUrl)
+
+/** O h1 da página é o título do artigo; um h1 dentro do corpo vira h2. Estilos em blog.css (.blog-corpo). */
+function componentes(titulos: TituloArtigo[]): PortableTextComponents {
+  const ids = new Map(titulos.map((t) => [t.chave, t.id]))
+  const h2: PortableTextBlockComponent = ({ children, value }) => (
+    <h2 id={value._key ? ids.get(value._key) : undefined}>{children}</h2>
+  )
+  return {
+    block: { h1: h2, h2 },
+    marks: {
+      link: ({ children, value }) => {
+        const href: string = value?.href ?? ''
+        if (!href) return <>{children}</>
+        return externo(href) ? (
+          <a href={href} target="_blank" rel="noopener noreferrer">
+            {children}
+          </a>
+        ) : (
+          <a href={href}>{children}</a>
+        )
+      },
+    },
+    types: {
+      image: ({ value }) => {
+        if (!value?.asset) return null
+        const { largura, altura } = dimensoesDaImagem(value)
+        return (
+          <figure>
+            <Image
+              src={urlFor(value).width(1344).fit('max').url()}
+              alt={value.alt ?? ''}
+              width={largura}
+              height={altura}
+              sizes="(min-width: 720px) 672px, 100vw"
+            />
+            {value.legenda && <figcaption>{value.legenda}</figcaption>}
+          </figure>
+        )
+      },
+    },
+  }
 }
 
-export function PostBody({ value }: { value: PortableTextBlock[] }) {
-  return <PortableText value={value} components={components} />
+export function PostBody({ value, titulos }: { value: PortableTextBlock[]; titulos: TituloArtigo[] }) {
+  return (
+    <div className="blog-corpo">
+      <PortableText value={value} components={componentes(titulos)} />
+    </div>
+  )
 }

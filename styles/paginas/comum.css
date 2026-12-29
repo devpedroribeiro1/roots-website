@@ -1,0 +1,10 @@
+/*
+ * Estilos compartilhados entre as páginas internas (Soluções, O Método, Resultados, Blog).
+ * CSS puro: sem @layer e sem @apply. Use só tokens.
+ */
+
+/*
+ * H1 das páginas internas: 34px no celular, 64px a partir de 1280px. O mínimo é
+ * 34px, e não 36px, para "Uma estrutura só." caber em uma linha em 360px.
+ */
+.pagina-h1 { font-size: clamp(2.125rem, 5vw, 4rem); letter-spacing: var(--tracking-tightest); }

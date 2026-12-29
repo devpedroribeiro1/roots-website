@@ -21,7 +21,11 @@ export function isPending(value: string | null | undefined): boolean {
   return !value || value.startsWith(PENDING_PREFIX)
 }
 
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(
+// Em produção, sem a variável definida, usa o domínio oficial (nunca localhost).
+export const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.NODE_ENV === 'production' ? 'https://rootsmarketing.com.br' : 'http://localhost:3000')
+).replace(
   /\/$/,
   '',
 )

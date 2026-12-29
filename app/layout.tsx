@@ -42,8 +42,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR" className={`${baskerville.variable} ${montserrat.variable}`}>
       <body>
+        <a
+          href="#conteudo"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-pill focus:bg-navy-900 focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white focus:hover:text-white"
+        >
+          Pular para o conteúdo
+        </a>
         <Header />
-        <main>{children}</main>
+        <main id="conteudo" tabIndex={-1} className="scroll-mt-header outline-none">
+          {children}
+        </main>
         <Footer />
         <WhatsAppFab />
         <ConsentBanner />

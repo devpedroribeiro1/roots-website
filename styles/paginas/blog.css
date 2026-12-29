@@ -1,0 +1,118 @@
+/*
+ * Estilos exclusivos do Blog (/blog e posts).
+ * CSS puro: sem @layer e sem @apply (este arquivo é importado antes do Tailwind).
+ * Prefixe todas as classes com "blog-" e use só tokens.
+ */
+
+/* Títulos */
+.blog-artigo-h1 { font-size: clamp(2rem, 4.6vw, 3.5rem); letter-spacing: var(--tracking-tightest); }
+.blog-quebra { overflow-wrap: break-word; }
+
+/*
+ * Data, autor e leitura. Todo item traz o ponto antes; o bloco é puxado para a
+ * esquerda e cortado na mesma medida, então o ponto some no início de cada linha.
+ */
+.blog-meta {
+  --sep: var(--space-5);
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: calc(-1 * var(--sep));
+  clip-path: inset(0 0 0 var(--sep));
+}
+.blog-meta > * { position: relative; padding-left: var(--sep); }
+.blog-meta > *::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  width: var(--sep);
+  text-align: center;
+}
+@media (min-width: 768px) {
+  /* na linha da lista, a data e o tempo ficam um embaixo do outro */
+  .blog-meta-linha { flex-direction: column; margin-left: 0; clip-path: none; }
+  .blog-meta-linha > * { padding-left: 0; }
+  .blog-meta-linha > *::before { content: none; }
+}
+
+/* O item inteiro é clicável; o sublinhado do título mostra isso. */
+.blog-titulo {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color var(--duration-fast) var(--ease-standard);
+}
+.blog-item:hover .blog-titulo { text-decoration-color: currentColor; }
+
+/* Página do artigo: texto de 42rem na borda do container; o índice termina onde a capa termina. */
+@media (min-width: 1024px) {
+  .blog-colunas {
+    display: grid;
+    max-width: 64rem;
+    grid-template-columns: minmax(0, 42rem) minmax(0, 16rem);
+    justify-content: space-between;
+    align-items: start;
+  }
+  .blog-indice-lateral {
+    position: sticky;
+    top: calc(76px + var(--space-6));
+    max-height: calc(100svh - 76px - 2 * var(--space-6));
+    overflow-y: auto;
+  }
+}
+.blog-indice-link {
+  display: block;
+  padding-block: var(--space-2);
+  color: var(--text-body);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  text-decoration-color: transparent;
+}
+.blog-indice-link:hover { color: var(--text-heading); text-decoration-color: currentColor; }
+
+/* Corpo do artigo */
+.blog-corpo { font-size: var(--text-lg); line-height: var(--leading-relaxed); overflow-wrap: break-word; }
+.blog-corpo > * { margin: 0 0 var(--space-5); }
+.blog-corpo > :first-child { margin-top: 0; }
+.blog-corpo > :last-child { margin-bottom: 0; }
+.blog-corpo h2,
+.blog-corpo h3,
+.blog-corpo h4 { text-wrap: balance; scroll-margin-top: calc(76px + var(--space-5)); }
+.blog-corpo > h2 { margin: var(--space-9) 0 var(--space-4); font-size: var(--text-2xl); line-height: var(--leading-snug); }
+.blog-corpo > h3 { margin: var(--space-7) 0 var(--space-3); font-size: var(--text-xl); line-height: var(--leading-snug); }
+.blog-corpo > h4 {
+  margin: var(--space-6) 0 var(--space-2);
+  font-family: var(--font-ui);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+@media (min-width: 768px) {
+  .blog-corpo > h2 { font-size: var(--text-3xl); }
+}
+.blog-corpo strong { font-weight: var(--weight-semibold); color: var(--text-heading); }
+.blog-corpo a { text-decoration-color: var(--lime-700); text-decoration-thickness: 2px; }
+.blog-corpo a:hover { text-decoration-color: currentColor; }
+.blog-corpo ul,
+.blog-corpo ol { padding-left: var(--space-5); }
+.blog-corpo ul { list-style: disc; }
+.blog-corpo ol { list-style: decimal; }
+.blog-corpo li { margin-bottom: var(--space-2); padding-left: var(--space-1); }
+.blog-corpo li > ul,
+.blog-corpo li > ol { margin: var(--space-2) 0 0; }
+.blog-corpo li::marker { color: var(--navy-400); }
+.blog-corpo ol > li::marker { color: var(--navy-900); font-weight: var(--weight-semibold); }
+.blog-corpo > blockquote {
+  margin: var(--space-8) 0;
+  padding-inline: var(--space-5);
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  line-height: 1.5;
+  color: var(--text-heading);
+}
+@media (min-width: 768px) {
+  .blog-corpo > blockquote { padding-inline: var(--space-8); font-size: 1.625rem; }
+}
+.blog-corpo > figure { margin-block: var(--space-7); }
+.blog-corpo figure img { width: 100%; height: auto; border-radius: var(--radius-media); }
+.blog-corpo figcaption { margin-top: var(--space-3); font-size: var(--text-sm); line-height: var(--leading-normal); }
+.blog-corpo code { font-family: var(--font-mono); font-size: 0.9em; background: var(--surface-sunken); padding: 0.1em 0.3em; border-radius: var(--radius-xs); }

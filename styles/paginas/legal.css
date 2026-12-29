@@ -1,0 +1,40 @@
+/*
+ * Estilos exclusivos das páginas legais (política de privacidade e termos de uso).
+ * CSS puro: sem @layer e sem @apply (este arquivo é importado antes do Tailwind).
+ * Prefixe todas as classes com "legal-" e use só tokens.
+ */
+
+/* Coluna de leitura: cerca de 68 caracteres por linha na Montserrat. */
+.legal-texto { max-width: 35.5rem; font-size: 1.0625rem; }
+.legal-secao { scroll-margin-top: calc(76px + var(--space-5)); }
+.legal-secao + .legal-secao { margin-top: var(--space-8); }
+
+.legal-sumario-link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: var(--space-2);
+  line-height: var(--leading-snug);
+  text-decoration-color: transparent;
+}
+.legal-sumario-link:hover { text-decoration-color: currentColor; }
+
+.legal-sumario-recolhido { border-block: 1px solid var(--border-subtle); }
+.legal-sumario-recolhido summary { list-style: none; }
+.legal-sumario-recolhido summary::-webkit-details-marker { display: none; }
+.legal-sumario-recolhido summary svg { transform: rotate(90deg); transition: transform var(--duration-base) var(--ease-standard); }
+.legal-sumario-recolhido[open] summary svg { transform: rotate(-90deg); }
+
+@media (min-width: 1024px) {
+  .legal-sumario-fixo {
+    position: sticky;
+    top: calc(76px + var(--space-5));
+    max-height: calc(100vh - 76px - 2 * var(--space-5));
+    overflow-y: auto;
+  }
+  .legal-sumario-link { min-height: 36px; font-size: var(--text-sm); }
+}
+
+@media print {
+  .legal-sumario-fixo, .legal-sumario-recolhido, .legal-outro { display: none; }
+}

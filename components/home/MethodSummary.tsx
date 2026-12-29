@@ -19,7 +19,7 @@ export function MethodSummary() {
         <p className="mt-5 text-balance text-lg text-navy-200">{textos.intro}</p>
       </div>
       <div className="mx-auto mt-9 max-w-narrow">
-        <RootsMethodExplainer etapas={getMetodoRoots()} tom="navy" />
+        <RootsMethodExplainer etapas={getMetodoRoots()} />
       </div>
       <div className="mt-8 flex justify-center">
         <ButtonLink href="/o-metodo" variant="outline-inverse" iconRight="arrow-right">

@@ -1,0 +1,119 @@
+/*
+ * Estilos exclusivos da página O Método (/o-metodo).
+ * CSS puro: sem @layer e sem @apply (este arquivo é importado antes do Tailwind).
+ * Prefixe todas as classes com "metodo-" e use só tokens: var(--navy-900), var(--space-5) etc.
+ */
+
+/* Índice da abertura */
+.metodo-indice-nome {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  transition: text-decoration-color var(--duration-fast) var(--ease-standard);
+}
+.metodo-indice-link:hover .metodo-indice-nome { text-decoration-color: currentColor; }
+
+/* Celular: a letra de cada análise fica na margem esquerda, com o fio descendo até a próxima. */
+.metodo-etapa {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--space-7) minmax(0, 1fr);
+  column-gap: var(--space-4);
+  padding-bottom: var(--space-9);
+}
+.metodo-etapa::before {
+  content: '';
+  position: absolute;
+  top: var(--space-8);
+  bottom: var(--space-2);
+  left: calc(var(--space-7) / 2 - 1px);
+  width: 2px;
+  background: var(--navy-700);
+}
+.metodo-etapa:last-child { padding-bottom: 0; }
+.metodo-etapa:last-child::before { content: none; }
+.metodo-etapa-letra {
+  width: var(--space-7);
+  color: var(--lime-500);
+  font-size: var(--text-3xl);
+  line-height: var(--leading-tight);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  /* sem espaço entre análises: a trilha sempre encontra uma delas na linha de leitura */
+  .metodo-etapa { display: block; padding-block: var(--space-10); }
+  .metodo-etapa:first-child { padding-top: 0; }
+  .metodo-etapa::before { content: none; }
+}
+
+/* Trilha fixa: um fio liga as cinco letras e cresce com a leitura. */
+.metodo-trilha {
+  --letra: clamp(52px, 11svh, 96px);
+  position: sticky;
+  top: calc(76px + var(--space-8));
+  height: min(calc(100svh - 76px - 2 * var(--space-8)), 620px);
+  width: var(--letra);
+  flex-direction: column;
+  justify-content: space-between;
+}
+.metodo-trilha-fio {
+  position: absolute;
+  left: calc(50% - 1px);
+  top: calc(var(--letra) / 2);
+  bottom: calc(var(--letra) / 2);
+  width: 2px;
+  background: var(--navy-700);
+}
+.metodo-trilha-fio-aceso {
+  background: var(--lime-500);
+  transform: scaleY(var(--progresso));
+  transform-origin: center top;
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.metodo-trilha-letra {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: var(--letra);
+  background: var(--navy-900);
+  color: var(--navy-600);
+  font-size: calc(var(--letra) * 0.84);
+  line-height: 1;
+}
+.metodo-trilha-acesa {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--lime-500);
+  transition: opacity var(--duration-slow) var(--ease-standard);
+}
+.metodo-trilha-acesa[data-apagada] { opacity: 0; }
+
+/* Marca-texto que pode quebrar linha */
+.metodo-grifo {
+  background: linear-gradient(transparent 58%, var(--lime-500) 58%, var(--lime-500) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Declaração de posicionamento: cada lacuna traz embaixo a letra de onde vem a resposta. */
+.metodo-declaracao { font-size: clamp(1.625rem, 4.4vw, 3.5rem); line-height: 1.2; letter-spacing: var(--tracking-tight); }
+.metodo-lacuna { white-space: nowrap; }
+.metodo-lacuna-par {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  vertical-align: baseline;
+  padding-bottom: var(--space-4);
+}
+.metodo-lacuna-letra {
+  margin-top: var(--space-1);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-normal);
+}

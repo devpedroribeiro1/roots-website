@@ -3,50 +3,18 @@
 import { useId, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import type { EtapaRoots } from '@/lib/types'
 
-type Tom = 'paper' | 'navy'
-
-const ESTILOS: Record<
-  Tom,
-  {
-    card: string
-    cardAtivo: string
-    letra: string
-    letraAtiva: string
-    palavra: string
-    palavraAtiva: string
-    fio: string
-    fioAtivo: string
-    painel: string
-    texto: string
-    letraPainel: string
-  }
-> = {
-  paper: {
-    card: 'border-border-subtle bg-surface-card hover:border-navy-400',
-    cardAtivo: 'border-navy-900 bg-navy-900',
-    letra: 'text-navy-900',
-    letraAtiva: 'text-lime-500',
-    palavra: 'text-muted',
-    palavraAtiva: 'text-navy-200',
-    fio: 'bg-gray-200',
-    fioAtivo: 'bg-navy-900',
-    painel: 'border-border-subtle bg-surface-card',
-    texto: 'text-body',
-    letraPainel: 'text-navy-600',
-  },
-  navy: {
-    card: 'border-navy-700 bg-navy-800 hover:border-navy-400',
-    cardAtivo: 'border-lime-500 bg-lime-500',
-    letra: 'text-on-inverse',
-    letraAtiva: 'text-navy-900',
-    palavra: 'text-navy-200',
-    palavraAtiva: 'text-navy-800',
-    fio: 'bg-navy-700',
-    fioAtivo: 'bg-lime-500',
-    painel: 'border-navy-700 bg-navy-800',
-    texto: 'text-navy-200',
-    letraPainel: 'text-lime-500',
-  },
+const ESTILOS = {
+  card: 'border-navy-700 bg-navy-800 hover:border-navy-400',
+  cardAtivo: 'border-lime-500 bg-lime-500',
+  letra: 'text-on-inverse',
+  letraAtiva: 'text-navy-900',
+  palavra: 'text-navy-200',
+  palavraAtiva: 'text-navy-800',
+  fio: 'bg-navy-700',
+  fioAtivo: 'bg-lime-500',
+  painel: 'border-navy-700 bg-navy-800',
+  texto: 'text-navy-200',
+  letraPainel: 'text-lime-500',
 }
 
 /**
@@ -54,11 +22,11 @@ const ESTILOS: Record<
  * tipo tablist. Um fio liga as letras e acende até a etapa ativa, para mostrar
  * que a ordem importa; o painel abaixo traz o detalhe. Só as letras trocam a etapa.
  */
-export function RootsMethodExplainer({ etapas, tom = 'paper' }: { etapas: EtapaRoots[]; tom?: Tom }) {
+export function RootsMethodExplainer({ etapas }: { etapas: EtapaRoots[] }) {
   const [active, setActive] = useState(0)
   const baseId = useId()
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
-  const e = ESTILOS[tom]
+  const e = ESTILOS
 
   function focusTab(index: number) {
     const next = (index + etapas.length) % etapas.length
@@ -105,6 +73,7 @@ export function RootsMethodExplainer({ etapas, tom = 'paper' }: { etapas: EtapaR
                 type="button"
                 role="tab"
                 id={`${baseId}-tab-${i}`}
+                aria-label={`${etapa.letra}, ${etapa.palavra}`}
                 aria-selected={selected}
                 aria-controls={`${baseId}-panel`}
                 tabIndex={selected ? 0 : -1}
@@ -142,7 +111,7 @@ export function RootsMethodExplainer({ etapas, tom = 'paper' }: { etapas: EtapaR
         className={`roots-panel-enter mt-5 rounded-card border p-6 text-left sm:p-8 ${e.painel}`}
       >
         <h3 className="flex items-baseline gap-3 text-2xl md:text-3xl">
-          <span className={`font-display ${e.letraPainel}`}>{etapaAtiva.letra}</span>
+          <span aria-hidden="true" className={`font-display ${e.letraPainel}`}>{etapaAtiva.letra}</span>
           <span>{etapaAtiva.palavra}</span>
         </h3>
         <p className={`mt-3 text-lg ${e.texto}`}>{etapaAtiva.explicacao}</p>

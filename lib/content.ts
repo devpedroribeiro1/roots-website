@@ -5,6 +5,7 @@
 import { politicaPrivacidade, termosUso } from '@/content/legal'
 import { blogPagina, home, metodoRoots, oMetodo, paginasMeta, resultados } from '@/content/paginas'
 import { servicos, servicosIcones, servicosTitulo } from '@/content/servicos'
+import { solucoesPagina, solucoesTextos } from '@/content/solucoes'
 import type { SanityImageSource } from '@sanity/image-url'
 import { urlFor } from './sanity/image'
 import { sanityFetch } from './sanity/client'
@@ -34,6 +35,17 @@ export function getServicosIcones() {
 export function getServicosTitulo() {
   return servicosTitulo
 }
+export function getSolucoesPagina() {
+  return solucoesPagina
+}
+/** Serviços com os textos da página Soluções; falha no build se faltar o texto de algum. */
+export function getSolucoes() {
+  return servicos.map((s) => {
+    const textos = solucoesTextos[s.nome]
+    if (!textos) throw new Error(`content/solucoes.ts: falta o texto de "${s.nome}"`)
+    return { ...s, ...textos }
+  })
+}
 export async function getFaq(): Promise<FAQ[]> {
   return sanityFetch<FAQ[]>(FAQ_QUERY)
 }
@@ -59,10 +71,11 @@ export function getPaginaLegal(tipo: 'privacidade' | 'termos'): PaginaLegal {
   return tipo === 'privacidade' ? politicaPrivacidade : termosUso
 }
 
-type PostRaw = Omit<Post, 'capa'> & { capa: SanityImageSource }
+type PostRaw = Omit<Post, 'capa'> & { capa: (SanityImageSource & { asset?: unknown }) | null }
 
+/** Post sem imagem (campo vazio ou sem arquivo) fica com `capa` vazia. */
 function toPost(p: PostRaw): Post {
-  return { ...p, capa: urlFor(p.capa).width(1520).url() }
+  return { ...p, capa: p.capa?.asset ? urlFor(p.capa).width(1520).url() : '' }
 }
 
 /** Posts do mais recente para o mais antigo. */

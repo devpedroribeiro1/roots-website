@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { Cliente } from '@/lib/types'
 
 /** Cada metade da faixa precisa ser mais larga que a área visível (max-w-narrow) para o loop não mostrar vão. */
@@ -21,15 +21,57 @@ type Amostra = { x: number; t: number }
  * desacelera suavemente até o fluxo normal. Sem movimento automático para quem
  * pede movimento reduzido; o arraste continua funcionando.
  */
-export function BrandMarqueeRow({ clientes, velocidade }: { clientes: Cliente[]; velocidade: number }) {
+/** Só o que a faixa usa: o objeto inteiro do cliente (com depoimento) iria serializado no HTML. */
+export type MarcaFaixa = Pick<Cliente, 'slug' | 'nome' | 'logo'>
+
+type Faixa = { clientes: MarcaFaixa[]; velocidade: number }
+
+/**
+ * As faixas e o botão que pausa todas juntas (WCAG 2.2.2). O botão fica no canto
+ * direito, fora da máscara que esmaece os logos, e some para quem pede movimento
+ * reduzido, porque as faixas já estão paradas.
+ */
+export function FaixasDeMarcas({ faixas, children }: { faixas: Faixa[]; children?: ReactNode }) {
+  const [pausada, setPausada] = useState(false)
+  return (
+    <div className="relative mx-auto w-full max-w-narrow">
+      <button
+        type="button"
+        aria-label={pausada ? 'Continuar faixa de marcas' : 'Pausar faixa de marcas'}
+        onClick={() => setPausada((p) => !p)}
+        className="group absolute right-2 top-1/2 z-10 flex h-btn-md w-[44px] -translate-y-1/2 cursor-pointer items-center justify-center rounded-pill border-0 bg-transparent p-0 motion-reduce:hidden"
+      >
+        <span className="flex h-[28px] w-[28px] items-center justify-center rounded-pill border border-navy-600 bg-navy-900 text-navy-200 transition-colors duration-base ease-standard group-hover:border-navy-200 group-hover:text-white">
+          <svg aria-hidden="true" focusable="false" width="10" height="10" viewBox="0 0 10 10" fill="currentColor">
+            {pausada ? <path d="M2.5 1v8L9 5z" /> : <path d="M2 1h2v8H2zM6 1h2v8H6z" />}
+          </svg>
+        </span>
+      </button>
+      <div className="hero-marquee relative flex w-full flex-col gap-[clamp(12px,2.6svh,24px)] overflow-hidden">
+        {faixas.map((f) => (
+          <BrandMarqueeRow key={f.velocidade} {...f} pausada={pausada} />
+        ))}
+        {children}
+      </div>
+    </div>
+  )
+}
+
+export function BrandMarqueeRow({ clientes, velocidade, pausada = false }: Faixa & { pausada?: boolean }) {
   const trilhoRef = useRef<HTMLUListElement>(null)
+  // lida a cada quadro: pausar só desacelera a faixa, sem perder a posição nem o arraste
+  const pausadaRef = useRef(pausada)
+
+  useEffect(() => {
+    pausadaRef.current = pausada
+  }, [pausada])
 
   useEffect(() => {
     const trilho = trilhoRef.current
     if (!trilho) return
 
     const reduzir = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const base = () => (reduzir.matches ? 0 : velocidade)
+    const base = () => (reduzir.matches || pausadaRef.current ? 0 : velocidade)
 
     let metade = trilho.scrollWidth / 2
     let posicao = 0

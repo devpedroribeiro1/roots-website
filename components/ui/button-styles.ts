@@ -19,7 +19,8 @@ const variants: Record<ButtonVariant, string> = {
 const sizes: Record<ButtonSize, string> = {
   sm: 'h-control px-4 text-xs',
   md: 'h-btn-md px-5 text-sm',
-  lg: 'h-btn-lg px-6 text-base',
+  // Abaixo de 640px o lg encolhe o texto e, se ainda não couber (telas de 320px), quebra em duas linhas.
+  lg: 'h-btn-lg px-4 text-sm sm:px-6 sm:text-base max-sm:h-auto max-sm:min-h-[54px] max-sm:py-2 max-sm:whitespace-normal max-sm:text-center',
 }
 
 export function buttonClasses(variant: ButtonVariant = 'primary', size: ButtonSize = 'md') {

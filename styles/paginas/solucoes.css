@@ -1,0 +1,107 @@
+/*
+ * Estilos exclusivos da página Soluções (/solucoes).
+ * CSS puro: sem @layer e sem @apply (este arquivo é importado antes do Tailwind).
+ * Prefixe todas as classes com "solucoes-" e use só tokens: var(--navy-900), var(--space-5) etc.
+ */
+
+/* Botão da abertura: largura total abaixo de 640px. */
+@media (max-width: 639px) {
+  .solucoes-cta a {
+    width: 100%;
+    height: auto;
+    min-height: 54px;
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--text-sm);
+    text-align: center;
+    white-space: normal;
+  }
+}
+
+/* Seção 1: a linha inteira é o link. A seta aponta para baixo, onde a solução está. */
+.solucoes-situacao { min-height: var(--space-8); }
+.solucoes-seta {
+  transition:
+    background-color var(--duration-base) var(--ease-standard),
+    border-color var(--duration-base) var(--ease-standard);
+}
+.solucoes-seta svg { transform: rotate(90deg); transition: transform var(--duration-base) var(--ease-standard); }
+.solucoes-situacao:hover .solucoes-seta,
+.solucoes-situacao:focus-visible .solucoes-seta { background-color: var(--lime-500); border-color: var(--lime-500); }
+.solucoes-situacao:hover .solucoes-seta svg { transform: translateY(3px) rotate(90deg); }
+
+/*
+ * Seção 2: tronco de raiz. Cada bloco desenha o seu trecho; os espaços são
+ * padding, não margin, para a linha não se interromper.
+ * No mobile o recuo é de 24px, para não tirar largura do texto.
+ */
+.solucoes-tronco {
+  --ramo-ponta: 20px; /* altura da ponta no desenho de RamoRaiz.tsx */
+  --item-topo: var(--space-8);
+  --nome-centro: 13px; /* metade da primeira linha do nome */
+  --ramo-topo: calc(var(--item-topo) + var(--nome-centro) - var(--ramo-ponta));
+  position: relative;
+  padding-left: var(--space-5);
+}
+.solucoes-tronco::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--navy-200);
+}
+.solucoes-tronco-topo::before { top: calc(var(--section-y) * -1); }
+.solucoes-item { padding-top: var(--item-topo); }
+.solucoes-item:last-child::before { bottom: auto; height: calc(var(--ramo-topo) + 2px); }
+
+.solucoes-ramo {
+  position: absolute;
+  left: 0;
+  top: var(--ramo-topo);
+  color: var(--navy-400);
+  pointer-events: none;
+}
+.solucoes-ramo svg { overflow: visible; }
+.solucoes-ramo mask path {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 900ms cubic-bezier(0.16, 1, 0.3, 1) 150ms;
+}
+.solucoes-ramo g + g mask path { transition-delay: 400ms; }
+/* 1.1 esconde também a ponta arredondada do traço antes de o ramo crescer */
+.solucoes-ramo[data-armed]:not([data-visible]) mask path { stroke-dashoffset: 1.1; }
+
+/* área de toque maior sem mexer na altura da linha */
+.solucoes-elo { padding-block: var(--space-2); }
+
+@media (min-width: 768px) {
+  .solucoes-tronco {
+    --ramo-ponta: 46px;
+    --item-topo: var(--space-9);
+    --nome-centro: 15px;
+    padding-left: var(--space-9);
+  }
+  .solucoes-tronco::before { width: 2px; }
+}
+
+@media (min-width: 1024px) {
+  .solucoes-tronco { --nome-centro: 20px; }
+}
+
+/* Seção 3: camadas separadas por fios; o fio lime sobre as raízes é a linha do chão. */
+.solucoes-camada { padding-block: var(--space-6); border-top: 1px solid var(--navy-700); }
+.solucoes-camada-raizes { border-top: 2px solid var(--lime-500); }
+.solucoes-camada-raizes .solucoes-camada-nome { color: var(--lime-500); }
+.solucoes-fruto {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration-color: var(--navy-400);
+}
+.solucoes-fruto:hover { text-decoration-color: currentColor; }
+
+@media (min-width: 768px) {
+  .solucoes-camada { padding-block: var(--space-7); }
+  .solucoes-fruto { min-height: 0; }
+}

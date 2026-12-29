@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import { LegalPage } from '@/components/ui/LegalPage'
+import { DocumentoLegal } from '@/components/legal/DocumentoLegal'
+import { config } from '@/lib/config'
 import { getPaginaLegal } from '@/lib/content'
 import { buildMetadata } from '@/lib/seo'
 
@@ -12,5 +13,11 @@ export function generateMetadata(): Metadata {
 }
 
 export default function PoliticaPage() {
-  return <LegalPage pagina={getPaginaLegal('privacidade')} />
+  return (
+    <DocumentoLegal
+      pagina={getPaginaLegal('privacidade')}
+      links={[{ trecho: config.email, href: `mailto:${config.email}` }]}
+      outro={{ titulo: getPaginaLegal('termos').titulo, href: '/termos-de-uso' }}
+    />
+  )
 }
