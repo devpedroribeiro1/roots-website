@@ -221,7 +221,7 @@ export const oMetodo = {
           'Para nunca te deixar na mão. No dia a dia da parceria, respondemos o mais rápido possível para dar o suporte que você merece.',
       },
       {
-        nome: 'Palavra cumprida',
+        nome: 'Confiabilidade',
         texto:
           'O que combinamos com você, nós fazemos. Se algo precisar mudar no caminho, você fica sabendo por nós, com o motivo.',
       },
