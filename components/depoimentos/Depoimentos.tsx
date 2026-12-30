@@ -1,12 +1,10 @@
 import Image from 'next/image'
-import type { Cliente } from '@/lib/types'
+import type { Depoimento } from '@/lib/types'
+import { Estrelas } from './Estrelas'
 
-type Depoimento = NonNullable<Cliente['depoimento']>
-export type ClienteComDepoimento = Cliente & { depoimento: Depoimento }
-
-/** Só entram clientes com texto de depoimento preenchido no Sanity. */
-export function filtrarComDepoimento(clientes: Cliente[]): ClienteComDepoimento[] {
-  return clientes.filter((c): c is ClienteComDepoimento => Boolean(c.depoimento?.texto?.trim()))
+const ORIGEM: Record<Depoimento['origem'], string> = {
+  google: 'Avaliação no Google',
+  outra: '',
 }
 
 /** As aspas são do layout; remove as que vierem digitadas no texto. */
@@ -14,46 +12,56 @@ function semAspas(texto: string) {
   return texto.trim().replace(/^["“”«']+|["“”»']+$/g, '').trim()
 }
 
+/** Acima disto o destaque deixa a escala de manchete, para não virar um paredão de texto. */
+const LIMITE_MANCHETE = 280
+
 /**
- * Quem fala e de onde: logo da empresa ao lado da pessoa e do cargo. Sem autor,
- * a empresa assume a primeira linha. O nome da empresa está no texto, então o logo é decorativo.
+ * Quem disse e onde. Quando a pessoa representa um cliente cadastrado, o logo
+ * da empresa vem ao lado e diz de qual empresa ela é.
  */
-function Assinatura({ cliente, grande }: { cliente: ClienteComDepoimento; grande?: boolean }) {
-  const { autor, cargo } = cliente.depoimento
-  const linha1 = autor?.trim() || cliente.nome
-  const linha2 = autor?.trim()
-    ? [cargo?.trim(), cliente.nome].filter(Boolean).join(', ')
-    : [cliente.segmento, cliente.cidade].filter(Boolean).join(' · ')
+function Assinatura({ depoimento, grande }: { depoimento: Depoimento; grande?: boolean }) {
+  const { autor, cliente, origem } = depoimento
+  const linha2 = ORIGEM[origem]
   return (
     <div className="flex items-center gap-4">
-      <Image
-        src={cliente.logo}
-        alt=""
-        width={200}
-        height={56}
-        className={`logo-sobre-escuro w-auto shrink-0 ${grande ? 'h-6 md:h-8' : 'h-6'}`}
-      />
-      <span aria-hidden="true" className="w-px self-stretch bg-navy-700" />
+      {cliente && (
+        <>
+          <Image
+            src={cliente.logo}
+            alt={cliente.nome}
+            width={200}
+            height={56}
+            className={`logo-sobre-escuro w-auto shrink-0 ${grande ? 'h-6 md:h-8' : 'h-6'}`}
+          />
+          <span aria-hidden="true" className="w-px self-stretch bg-navy-700" />
+        </>
+      )}
       <div className="min-w-0">
-        <p className={`font-ui font-semibold text-on-inverse ${grande ? 'text-base' : 'text-sm'}`}>{linha1}</p>
+        <p className={`font-ui font-semibold text-on-inverse ${grande ? 'text-base' : 'text-sm'}`}>{autor}</p>
         {linha2 && <p className="text-sm text-navy-200">{linha2}</p>}
       </div>
     </div>
   )
 }
 
-/** Um depoimento em escala de manchete; embaixo, quem disse e a prova (resultado) quando existir. */
-export function DepoimentoDestaque({ cliente }: { cliente: ClienteComDepoimento }) {
-  const { resultado, periodo } = cliente
+/** Um depoimento em escala de manchete; embaixo, quem disse e a prova (resultado do cliente) quando existir. */
+export function DepoimentoDestaque({ depoimento }: { depoimento: Depoimento }) {
+  const resultado = depoimento.cliente?.resultado?.trim()
+  const periodo = depoimento.cliente?.periodo
+  const escala =
+    depoimento.texto.length > LIMITE_MANCHETE
+      ? 'text-[clamp(1.375rem,2.2vw,2rem)] max-w-[30em]'
+      : 'text-[clamp(1.5rem,2.9vw,2.5rem)] max-w-[22em]'
   return (
     <figure className="m-0">
+      <Estrelas nota={depoimento.nota} grande className="mb-5" />
       <blockquote className="depoimento-citacao m-0">
-        <p className="max-w-[22em] text-pretty font-heading text-[clamp(1.5rem,2.9vw,2.5rem)] leading-snug text-on-inverse">
-          {semAspas(cliente.depoimento.texto)}
+        <p className={`text-pretty font-heading leading-snug text-on-inverse ${escala}`}>
+          {semAspas(depoimento.texto)}
         </p>
       </blockquote>
       <figcaption className="mt-7 flex flex-wrap items-center gap-x-9 gap-y-5 md:mt-8">
-        <Assinatura cliente={cliente} grande />
+        <Assinatura depoimento={depoimento} grande />
         {resultado && (
           <p>
             <span className="font-heading text-2xl leading-tight text-lime-500">{resultado}</span>
@@ -66,25 +74,25 @@ export function DepoimentoDestaque({ cliente }: { cliente: ClienteComDepoimento 
 }
 
 /**
- * Os demais em colunas corridas (alturas livres, como depoimentos reais têm
- * tamanhos diferentes). O número de colunas acompanha a quantidade.
+ * Os demais em grade: cada linha começa na mesma altura e as assinaturas se
+ * alinham embaixo, mesmo com textos de tamanhos diferentes. O número de
+ * colunas acompanha a quantidade.
  */
-export function MuralDepoimentos({ clientes }: { clientes: ClienteComDepoimento[] }) {
-  if (clientes.length === 0) return null
+export function MuralDepoimentos({ depoimentos }: { depoimentos: Depoimento[] }) {
+  if (depoimentos.length === 0) return null
   const colunas =
-    clientes.length === 1 ? 'max-w-narrow' : clientes.length === 2 ? 'md:columns-2' : 'md:columns-2 lg:columns-3'
+    depoimentos.length === 1 ? 'max-w-narrow' : depoimentos.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-3'
   return (
-    <ul className={`m-0 list-none gap-x-8 p-0 ${colunas}`}>
-      {clientes.map((c) => (
-        <li key={c.slug} className="mb-8 break-inside-avoid border-t border-navy-700 pt-6 md:mb-9">
-          <figure className="m-0">
+    <ul className={`m-0 grid list-none gap-x-8 gap-y-8 p-0 md:gap-y-9 ${colunas}`}>
+      {depoimentos.map((d) => (
+        <li key={d.id} className="flex border-t border-navy-700 pt-6">
+          <figure className="m-0 flex flex-1 flex-col">
+            <Estrelas nota={d.nota} className="mb-4" />
             <blockquote className="depoimento-citacao m-0">
-              <p className="text-pretty font-heading text-lg leading-relaxed text-on-inverse">
-                {semAspas(c.depoimento.texto)}
-              </p>
+              <p className="text-pretty font-heading text-lg leading-relaxed text-on-inverse">{semAspas(d.texto)}</p>
             </blockquote>
-            <figcaption className="mt-6">
-              <Assinatura cliente={c} />
+            <figcaption className="mt-auto pt-6">
+              <Assinatura depoimento={d} />
             </figcaption>
           </figure>
         </li>

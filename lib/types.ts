@@ -9,9 +9,19 @@ export type Cliente = {
   execucao?: string // o que a Roots faz para ele
   resultado?: string
   periodo?: string
-  depoimento?: { texto: string; autor: string; cargo: string }
-  destaque: boolean // define o primeiro card do carrossel
+  destaque: boolean // aparece primeiro nas listas
   ordem: number
+}
+
+/** Depoimento do Sanity (hoje, avaliações do perfil da Roots no Google). */
+export type Depoimento = {
+  id: string
+  autor: string
+  texto: string
+  nota: number // de 1 a 5, com uma casa decimal
+  origem: 'google' | 'outra'
+  destaque: boolean
+  cliente?: Pick<Cliente, 'slug' | 'nome' | 'logo' | 'resultado' | 'periodo'>
 }
 
 export type Site = {

@@ -21,7 +21,7 @@ type Amostra = { x: number; t: number }
  * desacelera suavemente até o fluxo normal. Sem movimento automático para quem
  * pede movimento reduzido; o arraste continua funcionando.
  */
-/** Só o que a faixa usa: o objeto inteiro do cliente (com depoimento) iria serializado no HTML. */
+/** Só o que a faixa usa: o objeto inteiro do cliente iria serializado no HTML. */
 export type MarcaFaixa = Pick<Cliente, 'slug' | 'nome' | 'logo'>
 
 type Faixa = { clientes: MarcaFaixa[]; velocidade: number }

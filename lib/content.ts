@@ -9,8 +9,8 @@ import { solucoesPagina, solucoesTextos } from '@/content/solucoes'
 import type { SanityImageSource } from '@sanity/image-url'
 import { urlFor } from './sanity/image'
 import { sanityFetch } from './sanity/client'
-import { CLIENTES_QUERY, FAQ_QUERY, POST_QUERY, POSTS_QUERY, SITES_QUERY } from './sanity/queries'
-import type { Cliente, EtapaRoots, FAQ, PaginaLegal, Post, Servico, Site } from './types'
+import { CLIENTES_QUERY, DEPOIMENTOS_QUERY, FAQ_QUERY, POST_QUERY, POSTS_QUERY, SITES_QUERY } from './sanity/queries'
+import type { Cliente, Depoimento, EtapaRoots, FAQ, PaginaLegal, Post, Servico, Site } from './types'
 
 export const POSTS_PER_PAGE = 9
 
@@ -18,6 +18,17 @@ export const POSTS_PER_PAGE = 9
 export async function getClientes(): Promise<Cliente[]> {
   const items = await sanityFetch<Array<Omit<Cliente, 'logo'> & { logo: SanityImageSource }>>(CLIENTES_QUERY)
   return items.map((c) => ({ ...c, logo: urlFor(c.logo).url() }))
+}
+
+/** Depoimentos do Sanity: `destaque` primeiro, depois por `ordem`. */
+export async function getDepoimentos(): Promise<Depoimento[]> {
+  type Raw = Omit<Depoimento, 'cliente'> & { cliente: (Omit<NonNullable<Depoimento['cliente']>, 'logo'> & { logo?: SanityImageSource }) | null }
+  const items = await sanityFetch<Raw[]>(DEPOIMENTOS_QUERY)
+  return items.map(({ cliente, ...d }) => ({
+    ...d,
+    origem: d.origem ?? 'google',
+    ...(cliente?.logo ? { cliente: { ...cliente, logo: urlFor(cliente.logo).url() } } : {}),
+  }))
 }
 
 /** Sites entregues pela Roots, por `ordem`. */

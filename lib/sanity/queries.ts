@@ -1,7 +1,12 @@
 import { defineQuery } from 'next-sanity'
 
 export const CLIENTES_QUERY = defineQuery(`*[_type == "cliente"] | order(destaque desc, ordem asc){
-  "slug": slug.current, nome, logo, segmento, cidade, execucao, resultado, periodo, depoimento, destaque, ordem
+  "slug": slug.current, nome, logo, segmento, cidade, execucao, resultado, periodo, destaque, ordem
+}`)
+
+export const DEPOIMENTOS_QUERY = defineQuery(`*[_type == "depoimento" && defined(texto)] | order(destaque desc, ordem asc){
+  "id": _id, autor, texto, "nota": coalesce(nota, 5), origem, destaque,
+  "cliente": cliente->{ "slug": slug.current, nome, logo, resultado, periodo }
 }`)
 
 export const SITES_QUERY = defineQuery(`*[_type == "site" && defined(url)] | order(ordem asc){

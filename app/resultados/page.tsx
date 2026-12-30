@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { DepoimentoDestaque, MuralDepoimentos, filtrarComDepoimento } from '@/components/depoimentos/Depoimentos'
+import { DepoimentoDestaque, MuralDepoimentos } from '@/components/depoimentos/Depoimentos'
 import { Casos } from '@/components/resultados/Casos'
 import { ListaClientes } from '@/components/resultados/ListaClientes'
 import { ResultadosAbertura } from '@/components/resultados/ResultadosAbertura'
@@ -12,9 +12,8 @@ import { buildMetadata } from '@/lib/seo'
 
 export async function generateMetadata(): Promise<Metadata> {
   const meta = getPaginaMeta().resultados
-  const { clientes, sites } = await carregarDados()
-  const temProva =
-    clientes.some((c) => c.resultado?.trim()) || filtrarComDepoimento(clientes).length > 0 || sites.length > 0
+  const { clientes, depoimentos, sites } = await carregarDados()
+  const temProva = clientes.some((c) => c.resultado?.trim()) || depoimentos.length > 0 || sites.length > 0
   return buildMetadata({
     title: meta.titulo,
     description: temProva ? meta.descricao : meta.descricaoSoClientes,
@@ -25,13 +24,13 @@ export async function generateMetadata(): Promise<Metadata> {
 /** O banco de provas da Roots: cada seção só aparece quando há conteúdo real para ela. */
 export default async function ResultadosPage() {
   const { provas, indice, depoimentos, fechamento } = getResultadosTextos()
-  const { clientes, sites } = await carregarDados()
+  const { clientes, depoimentos: comDepoimento, sites } = await carregarDados()
 
   const casos = clientes.filter((c) => c.resultado?.trim())
-  const comDepoimento = filtrarComDepoimento(clientes)
-  // quem tem resultado leva a citação para junto do número e sai do mural
+  // o depoimento de um cliente com resultado vai para junto do número e sai do mural
   const slugsDosCasos = new Set(casos.map((c) => c.slug))
-  const [destaque, ...mural] = comDepoimento.filter((c) => !slugsDosCasos.has(c.slug))
+  const citacoes = new Map(comDepoimento.filter((d) => d.cliente).map((d) => [d.cliente!.slug, d]))
+  const [destaque, ...mural] = comDepoimento.filter((d) => !(d.cliente && slugsDosCasos.has(d.cliente.slug)))
   const temProva = casos.length > 0 || comDepoimento.length > 0 || sites.length > 0
 
   return (
@@ -52,7 +51,7 @@ export default async function ResultadosPage() {
       />
 
       {casos.length > 0 && (
-        <Casos clientes={casos} citacoes={new Map(comDepoimento.map((c) => [c.slug, c.depoimento]))} />
+        <Casos clientes={casos} citacoes={citacoes} />
       )}
 
       {destaque && (
@@ -61,11 +60,11 @@ export default async function ResultadosPage() {
             {depoimentos.titulo}
           </h2>
           <div className="mt-9 md:mt-10">
-            <DepoimentoDestaque cliente={destaque} />
+            <DepoimentoDestaque depoimento={destaque} />
           </div>
           {mural.length > 0 && (
             <div className="mt-10 md:mt-11">
-              <MuralDepoimentos clientes={mural} />
+              <MuralDepoimentos depoimentos={mural} />
             </div>
           )}
         </Section>
